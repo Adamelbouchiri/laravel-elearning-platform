@@ -1,0 +1,48 @@
+name: CI
+
+on: push
+
+permissions:
+  contents: read
+
+# A new push makes the check of the previous one useless.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          extensions: gd, pdo_sqlite
+          coverage: none
+
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install PHP packages
+        run: composer install --no-interaction --no-progress --prefer-dist
+
+      - name: Check the code style
+        run: vendor/bin/pint --test
+
+      # The page tests need the built CSS and JavaScript.
+      - name: Build the frontend
+        run: |
+          npm ci
+          npm run build
+
+      - name: Run the tests
+        run: |
+          cp .env.example .env
+          php artisan key:generate
+          vendor/bin/pest
