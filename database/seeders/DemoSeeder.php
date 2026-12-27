@@ -87,7 +87,11 @@ class DemoSeeder extends Seeder
 
             // Lea finished HTML, Mateo is in the middle of it, the others just joined.
             $students['lea']->lessons()->attach($html->lessons, ['isDone' => true]);
-            $students['lea']->courses()->attach($html, ['completed' => true]);
+            $students['lea']->courses()->attach($html, ['completed' => true, 'completed_at' => now()->subDay()]);
+            $html->project->submissions()->createMany([
+                ['user_id' => $students['lea']->id, 'answer' => 'link', 'is_correct' => false],
+                ['user_id' => $students['lea']->id, 'answer' => 'a', 'is_correct' => true],
+            ]);
             $students['mateo']->lessons()->attach($html->lessons->first(), ['isDone' => true]);
 
             MasterClass::factory()->create(['name' => $web->name]);

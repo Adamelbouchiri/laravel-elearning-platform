@@ -2,11 +2,13 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\CalendarRangeRequest;
 use App\Http\Requests\JoinClasseRequest;
 use App\Models\Classe;
 use App\Models\Course;
 use App\Models\Lesson;
 use App\Services\EnrollmentService;
+use App\Services\ProgressService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -18,22 +20,26 @@ class UserController extends Controller
 {
     public function calendar(): View
     {
-        return view('user.classesCalendar');
+        return view('student.calendar');
     }
 
     /** The classes in the format the calendar expects. */
-    public function calendarEvents(): JsonResponse
+    public function calendarEvents(CalendarRangeRequest $request): JsonResponse
     {
+        $joinedIds = $request->user()->openClasses()->pluck('classes.id')->all();
+
         return response()->json([
-            'classes' => Classe::orderBy('start')->get()->map(fn (Classe $class) => [
+            'classes' => Classe::with('coach')->tap($request->visible(...))->orderBy('start')->get()->map(fn (Classe $class) => [
                 // Without a time zone, so everyone sees the hour the coach typed in.
                 'start' => $class->start->format('Y-m-d\TH:i:s'),
                 'end' => $class->end->format('Y-m-d\TH:i:s'),
-                'color' => '#94c4c6',
                 'premium' => $class->isPremium,
                 'id' => $class->id,
                 'title' => $class->name,
                 'seats' => $class->seats,
+                'coach' => $class->coach->name,
+                'price' => $class->priceLabel(),
+                'joined' => in_array($class->id, $joinedIds, true),
             ]),
         ]);
     }
@@ -46,42 +52,55 @@ class UserController extends Controller
         return redirect()->route('myClass.show', $class)->with('success', 'You joined this class.');
     }
 
-    public function classes(Request $request): View
+    public function classes(Request $request, ProgressService $progress): View
     {
-        $classes = $request->user()->classes()->with('coach')->latest('start')->paginate(12);
-
-        return view('user.showClasses', compact('classes'));
+        return view('student.classes', [
+            'classes' => $request->user()->openClasses()->with(ProgressService::RELATIONS)->latest('start')->paginate(12),
+            'finishedIds' => $progress->finishedIds($request->user()),
+        ]);
     }
 
-    public function showClass(Classe $class): View
+    public function showClass(Request $request, Classe $class, ProgressService $progress): View
     {
         Gate::authorize('view', $class);
 
-        return view('user.userSingleClass', compact('class'));
+        return view('student.class', [
+            'class' => $class->load(ProgressService::RELATIONS),
+            'finishedIds' => $progress->finishedIds($request->user()),
+        ]);
     }
 
     public function showCourse(Request $request, Course $course): View
     {
         Gate::authorize('view', $course);
 
-        return view('user.userCourse', [
+        return view('student.course', [
             'course' => $course,
-            'openIds' => $request->user()->openLessonIds($course),
-            'showProject' => $course->project !== null && $request->user()->hasFinishedLessonsOf($course),
+            'finishedIds' => $request->user()->finishedLessonIds($course),
+            'projectIsOpen' => $request->user()->can('answerProject', $course),
+            'isCompleted' => $request->user()->courses()->whereKey($course->id)->wherePivot('completed', true)->exists(),
         ]);
     }
 
-    public function showLesson(Lesson $lesson): View
+    public function showLesson(Request $request, Lesson $lesson): View
     {
         Gate::authorize('view', $lesson);
 
-        return view('user.userLesson', ['lesson' => $lesson, 'extension' => $lesson->extension()]);
+        return view('student.lesson', [
+            'lesson' => $lesson,
+            'course' => $lesson->course,
+            'finishedIds' => $request->user()->finishedLessonIds($lesson->course),
+        ]);
     }
 
     public function profile(Request $request): View
     {
-        $courses = $request->user()->courses()->wherePivot('completed', true)->get();
+        $courses = $request->user()->courses()
+            ->with('classe')
+            ->wherePivot('completed', true)
+            ->orderByPivot('completed_at', 'desc')
+            ->get();
 
-        return view('user.profile', compact('courses'));
+        return view('student.profile', compact('courses'));
     }
 }

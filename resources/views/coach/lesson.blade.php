@@ -1,57 +1,22 @@
-<!DOCTYPE html>
-<html lang="en">
-
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta http-equiv="X-UA-Compatible" content="ie=edge">
-    <title>Lesson</title>
-    <link rel="icon" href="{{ asset('storage/images/icon.png') }}" type="image/x-icon">
-    @vite(['resources/css/app.css', 'resources/js/app.js'])
-</head>
-
-<body class="bg-gray-100 min-h-screen flex items-center justify-center p-4">
-    <div class="bg-white rounded-lg shadow-lg overflow-hidden max-w-2xl w-full p-4">
-        <a href="{{ route('course.show', $lesson->course_id) }}"
-            class="text-[#59c5c9] transition duration-200 px-4 py-2 rounded-lg hover:bg-[#59c5c9] hover:text-white text-md mb-4 inline-block">Back
-            To course</a>
-        <div class="p-4">
-            @include('layouts.flash')
-            <h1 class="text-3xl font-bold text-gray-800 mb-4">Lesson: {{ $lesson->name }}</h1>
-            <p class="text-gray-600 mb-6">{{ $lesson->description }}</p>
-
-            <div class="space-y-6">
-                <!-- Video Content -->
-                @if ($extension == 'mp4')
-                    <div class="">
-                        <h2 class="text-xl font-semibold text-gray-800 mb-2">Video Content</h2>
-                        <div class="aspect-video">
-                            <video class="w-full h-full rounded-lg" controls preload="metadata"
-                                src="{{ route('lesson.file', $lesson) }}"></video>
-                        </div>
-                    </div>
-                @endif
-
-                <!-- Image Content -->
-                @if (in_array($extension, ['jpg', 'jpeg', 'png']))
-                    <div>
-                        <h2 class="text-xl font-semibold text-gray-800 mb-2">Image Content</h2>
-                        <img src="{{ route('lesson.file', $lesson) }}" alt="Web Development Concept"
-                            class="w-[500px] mx-auto h-auto rounded-lg">
-                    </div>
-                @endif
-
-                <!-- PDF Content -->
-                @if ($extension == 'pdf')
-                    <div class="flex justify-center items-center py-6 flex-col">
-                        <h2 class="text-xl font-semibold text-gray-800 mb-2">PDF Content</h2>
-                        <embed src="{{ route('lesson.file', $lesson) }}" width="100%" height="500px"
-                            type="application/pdf">
-                    </div>
-                @endif
-            </div>
+<x-app-layout :title="$lesson->name">
+    <x-back :href="route('course.show', $lesson->course_id)">{{ $lesson->course->name }}</x-back>
+    <section class="sheet grid gap-x-16 gap-y-12 grid-cols-[minmax(0,1fr)] lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]">
+        <div>
+            <h1>{{ $lesson->name }}</h1>
+            <p class="mt-4 max-w-prose">{{ $lesson->description }}</p>
+            <x-lesson-file :lesson="$lesson" class="mt-8" />
         </div>
-    </div>
-</body>
-
-</html>
+        <div>
+            <h2>Edit this lesson</h2>
+            <form method="POST" action="{{ route('lesson.update', $lesson) }}" enctype="multipart/form-data" class="mt-5 grid gap-5">
+                @csrf
+                @method('patch')
+                <x-field label="Lesson name" name="name" :value="old('name', $lesson->name)" required maxlength="255" />
+                <x-field label="What students learn" name="description" :value="old('description', $lesson->description)" required maxlength="255" />
+                <x-field label="New file" name="content" type="file" accept=".pdf,.jpg,.jpeg,.png,.mp4,.webm" :data-max-kb="config('lessons.max_upload_kb')"
+                    :hint="'Leave empty to keep the file. Up to '.intdiv(config('lessons.max_upload_kb'), 1024).' MB.'" />
+                <div><x-button data-busy="Saving…">Save lesson</x-button></div>
+            </form>
+        </div>
+    </section>
+</x-app-layout>

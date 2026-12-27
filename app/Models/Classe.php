@@ -7,6 +7,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Support\Number;
 
 /** "Class" is a reserved word in PHP, that is why this model is called Classe. */
 class Classe extends Model
@@ -33,6 +34,12 @@ class Classe extends Model
             'start' => 'datetime',
             'end' => 'datetime',
         ];
+    }
+
+    /** "Free" or the price with its currency. */
+    public function priceLabel(): string
+    {
+        return $this->isPremium ? Number::currency($this->price / 100, $this->currency) : 'Free';
     }
 
     public function coach(): BelongsTo

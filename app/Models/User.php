@@ -70,9 +70,17 @@ class User extends Authenticatable
         return $this->belongsToMany(Classe::class, 'user_classes');
     }
 
+    /** The classes the student may open: free ones, and paid ones that are paid. */
+    public function openClasses(): BelongsToMany
+    {
+        return $this->classes()->where(fn ($query) => $query
+            ->where('classes.isPremium', false)
+            ->orWhere('user_classes.isPaid', true));
+    }
+
     public function courses(): BelongsToMany
     {
-        return $this->belongsToMany(Course::class, 'user_courses')->withPivot('completed');
+        return $this->belongsToMany(Course::class, 'user_courses')->withPivot('completed', 'completed_at');
     }
 
     /** The ids of the lessons of this course that the user has finished. */
@@ -86,9 +94,9 @@ class User extends Authenticatable
     }
 
     /** Lessons open in order: the first one, and every lesson after a finished one. */
-    public function openLessonIds(Course $course): array
+    public function openLessonIds(Course $course, ?array $finishedIds = null): array
     {
-        $finishedIds = $this->finishedLessonIds($course);
+        $finishedIds ??= $this->finishedLessonIds($course);
         $openIds = [];
         $previousFinished = true;
 
@@ -113,6 +121,6 @@ class User extends Authenticatable
 
     public function lessons(): BelongsToMany
     {
-        return $this->belongsToMany(Lesson::class, 'user_lessons')->withPivot('isDone');
+        return $this->belongsToMany(Lesson::class, 'user_lessons')->withPivot('isDone')->withTimestamps();
     }
 }

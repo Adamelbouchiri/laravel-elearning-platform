@@ -26,7 +26,7 @@ class PaymentController extends Controller
     {
         Gate::authorize('view', $payment);
 
-        return view('user.paymentStatus', ['payment' => $payment, 'class' => $payment->classe]);
+        return view('student.payment', ['payment' => $payment, 'class' => $payment->classe]);
     }
 
     public function cancel(Payment $payment, CheckoutService $checkout): RedirectResponse

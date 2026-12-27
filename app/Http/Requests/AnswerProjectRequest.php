@@ -17,7 +17,7 @@ class AnswerProjectRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'answer' => 'required|string',
+            'answer' => 'required|string|max:255',
             'course_id' => 'required|integer|exists:courses,id',
         ];
     }

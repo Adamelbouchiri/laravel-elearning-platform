@@ -1,62 +1,39 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Users to approve</title>
-  @vite(['resources/css/app.css', 'resources/js/app.js'])
-</head>
+<x-app-layout title="All users">
+    <section class="sheet">
+        <h1>All users</h1>
+        <form method="GET" action="{{ route('admin.allUsers') }}" role="search" class="mt-8 flex max-w-xl flex-wrap items-end gap-3">
+            <x-field label="Search by name or email" name="search" type="search" :value="$search" class="min-w-52 flex-1" />
+            <x-button data-busy="Searching…">Search</x-button>
+        </form>
 
-<body class="min-h-screen">
-  @include('layouts.navigation')
-  <h1 class="text-2xl font-bold text-[#94c4c6] mb-6 text-center pt-8">Users to approve</h1>
-  <div class="container mx-auto p-8 bg-white mt-8">
-    
-    @if (session('success'))
-    <div class="mb-8 w-full bg-green-100 text-green-800 p-4 rounded-lg shadow-md border-l-4 border-green-500">
-      <div class="flex items-center">
-        <!-- Success Icon -->
-        <svg class="w-6 h-6 text-green-500 mr-2" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24" stroke="none">
-          <path fill="none" d="M0 0h24v24H0z"/>
-          <path d="M12 4a8 8 0 0 0 0 16A8 8 0 0 0 12 4zM11 12V7h2v5h-2zm0 4v-2h2v2h-2z"/>
-        </svg>
-        <!-- Message Text -->
-        <span>{{ session('success') }}</span>
-      </div>
-    </div>
-  @endif
-
-    <div class="overflow-x-auto">
-      <table class="min-w-full bg-white border-collapse border border-gray-300">
-        <thead>
-          <tr class="bg-[#94c4c6] text-white">
-            <th class="py-2 px-4 border border-gray-300 text-left">#</th>
-            <th class="py-2 px-4 border border-gray-300 text-left">Name</th>
-            <th class="py-2 px-4 border border-gray-300 text-left">Email</th>
-            <th class="py-2 px-4 border border-gray-300 text-left">Registration Date</th>
-            <th class="py-2 px-4 border border-gray-300 text-left">Actions</th>
-          </tr>
-        </thead>
-        <tbody>
-        <!-- User Row Example -->
-        @foreach ($users as $user)
-        <tr class="odd:bg-gray-100">
-            <td class="py-2 px-4 border border-gray-300">{{ $users->firstItem() + $loop->index }}</td>
-            <td class="py-2 px-4 border border-gray-300">{{ $user->name }}</td>
-            <td class="py-2 px-4 border border-gray-300">{{ $user->email }}</td>
-            <td class="py-2 px-4 border border-gray-300">{{ $user->created_at->format('d-m-Y') }}</td>
-            <td class="flex justify-center py-2 px-4 border border-gray-300">
-                <form action="{{ route('admin.approveUser',$user->id) }}" method="POST" class="flex items-center space-x-2">
-                  @csrf
-                    <button type="submit" class="bg-green-500 text-white py-1 px-3 rounded-sm hover:bg-green-600">Approve</button>
-                </form>
-            </td>
-        </tr>
-        @endforeach
-        </tbody>
-    </table>
-    </div>
-    <div class="mt-6">{{ $users->links() }}</div>
-</div>
-</body>
-</html>
+        @if ($users->isEmpty())
+            <x-empty :title="$search === '' ? 'No users yet' : 'Nobody found for “'.$search.'”'" class="mt-6">
+                {{ $search === '' ? 'People appear here after you approve them.' : 'Check the spelling, or search for a part of the name.' }}
+                @if ($search !== '')
+                    <x-slot:action><x-button :href="route('admin.allUsers')" variant="quiet">Show everyone</x-button></x-slot:action>
+                @endif
+            </x-empty>
+        @else
+            <x-table label="Users" :columns="['Name', 'Role']" class="mt-8">
+                @foreach ($users as $user)
+                    <tr>
+                        <td class="[overflow-wrap:anywhere]">{{ $user->name }}<span class="muted block">{{ $user->email }}</span></td>
+                        <td>
+                            <span class="block">{{ $user->role->name }}</span>
+                            @if ($user->role !== App\Enums\UserRole::Admin)
+                                @php
+                                    $isCoach = $user->role === App\Enums\UserRole::Coach;
+                                @endphp
+                                <form method="POST" action="{{ route($isCoach ? 'admin.studentUser' : 'admin.coachUser', $user) }}">
+                                    @csrf
+                                    <button class="link whitespace-nowrap py-1" data-busy="Saving…">Make {{ $isCoach ? 'student' : 'coach' }}<span class="sr-only">: {{ $user->name }}</span></button>
+                                </form>
+                            @endif
+                        </td>
+                    </tr>
+                @endforeach
+            </x-table>
+            {{ $users->links() }}
+        @endif
+    </section>
+</x-app-layout>

@@ -24,6 +24,9 @@ return [
     |
     */
 
+    // Shown on the waiting page. Leave it empty to show no address.
+    'contact_email' => env('CONTACT_EMAIL'),
+
     'admin' => [
         'name' => env('ADMIN_NAME', 'Admin'),
         'email' => env('ADMIN_EMAIL'),

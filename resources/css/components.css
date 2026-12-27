@@ -1,0 +1,123 @@
+@layer base {
+  /* These change with the surface, so a component works in the dark and in the light. */
+  :root {
+    --heading: #fff;
+    --muted: var(--color-mist);
+    --line: var(--color-seam);
+    --track: var(--color-shelf);
+    --mark: var(--color-brass);
+    --surface: var(--color-room);
+  }
+
+  .sheet,
+  dialog {
+    --heading: var(--color-ink);
+    --muted: var(--color-soft);
+    --line: var(--color-crease);
+    --track: var(--color-crease);
+    --mark: var(--color-room);
+    --surface: var(--color-lit);
+    color: var(--color-ink);
+    background-color: var(--color-lit);
+  }
+
+  body {
+    @apply bg-room text-mist font-sans text-[1.0625rem] leading-relaxed antialiased;
+  }
+
+  h1,
+  h2,
+  h3 {
+    @apply font-serif font-medium leading-tight text-balance;
+    color: var(--heading);
+    overflow-wrap: anywhere;
+  }
+
+  h1 { @apply text-4xl tracking-tight sm:text-5xl; }
+  h2 { @apply text-2xl; }
+  h3 { @apply text-xl; }
+
+  :focus-visible {
+    outline: 3px solid var(--mark);
+    outline-offset: 3px;
+  }
+
+  button:not(:disabled) { cursor: pointer; }
+
+  dialog::backdrop { background: rgb(6 24 20 / 0.7); }
+
+  [x-cloak] { display: none !important; }
+}
+
+@layer components {
+  /* The lit surface. The brass edge is the lamp above it. */
+  .sheet {
+    @apply border-t-[10px] border-brass rounded-t-2xl px-5 py-8 sm:rounded-b sm:px-10 sm:py-12 lg:px-16;
+  }
+
+  .muted { color: var(--muted); }
+
+  .rows > * {
+    @apply py-5;
+    border-top: 1px solid var(--line);
+  }
+
+  .link {
+    @apply underline underline-offset-4 decoration-1 hover:decoration-2;
+    color: var(--heading);
+  }
+
+  .control {
+    @apply mt-1.5 block w-full rounded-md border border-soft bg-white px-3.5 py-2.5 text-ink;
+  }
+
+  .control:focus {
+    @apply border-room ring-0;
+    outline: 3px solid var(--color-room);
+    outline-offset: 1px;
+  }
+
+  .control[aria-invalid='true'] { @apply border-2 border-danger; }
+
+  summary {
+    @apply inline-flex min-h-11 items-center font-semibold underline underline-offset-4;
+    cursor: pointer;
+    color: var(--heading);
+  }
+}
+
+/* The lamp goes on once, when the page opens. */
+@media (prefers-reduced-motion: no-preference) {
+  .lamp { animation: lamp 700ms ease-out; }
+
+  @keyframes lamp {
+    from { filter: brightness(0.45); }
+  }
+}
+
+/* FullCalendar on the lit surface. */
+.fc {
+  --fc-border-color: var(--color-crease);
+  --fc-page-bg-color: var(--color-lit);
+  --fc-today-bg-color: rgb(239 193 82 / 0.25);
+  --fc-event-bg-color: #dfead6;
+  --fc-event-border-color: var(--color-room);
+  --fc-event-text-color: var(--color-ink);
+  --fc-list-event-hover-bg-color: #e4eedb;
+  --fc-neutral-bg-color: #e4eedb;
+  --fc-button-bg-color: transparent;
+  --fc-button-text-color: var(--color-ink);
+  --fc-button-border-color: var(--color-soft);
+  --fc-button-hover-bg-color: #e4eedb;
+  --fc-button-hover-border-color: var(--color-ink);
+  --fc-button-active-bg-color: var(--color-room);
+  --fc-button-active-border-color: var(--color-room);
+}
+
+.fc .fc-toolbar { flex-wrap: wrap; gap: 0.75rem; }
+.fc .fc-toolbar-title { font-size: 1.5rem; }
+.fc .fc-button-primary:not(:disabled):hover { color: var(--color-ink); }
+.fc .fc-button-primary:not(:disabled).fc-button-active { color: #fff; }
+.fc .fc-day-other .fc-daygrid-day-top { opacity: 1; color: var(--color-soft); }
+.fc .fc-event { cursor: pointer; }
+.fc .fc-event-main { padding: 2px 6px; overflow: hidden; }

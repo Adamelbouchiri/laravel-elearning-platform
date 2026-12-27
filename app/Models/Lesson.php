@@ -37,6 +37,23 @@ class Lesson extends Model
         return $this->belongsToMany(User::class, 'user_lessons');
     }
 
+    /** What a lesson file may be: only types every browser can show. */
+    public static function fileRules(): array
+    {
+        return ['file', 'mimes:pdf,jpg,jpeg,png,mp4,webm', 'max:'.config('lessons.max_upload_kb')];
+    }
+
+    /** How to show the file: video, image, pdf, or other for old AVI and MOV files. */
+    public function kind(): string
+    {
+        return match ($this->extension()) {
+            'mp4', 'webm' => 'video',
+            'jpg', 'jpeg', 'png' => 'image',
+            'pdf' => 'pdf',
+            default => 'other',
+        };
+    }
+
     /** Where the file is on the private disk. */
     public function filePath(): string
     {
