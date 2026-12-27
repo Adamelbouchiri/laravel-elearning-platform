@@ -90,6 +90,8 @@ class LessonController extends Controller
         $next = $lessons->get($lessons->search(fn (Lesson $other) => $other->is($lesson)) + 1);
 
         return ($next ? redirect()->route('myLesson.show', $next) : redirect()->route('myCourse.show', $course))
+            ->with('finished', $lesson->id)
+            ->with('completed', $isCompleted ? $course->id : null)
             ->with('success', $isCompleted ? "You finished {$lesson->name} and completed {$course->name}." : "You finished {$lesson->name}.");
     }
 

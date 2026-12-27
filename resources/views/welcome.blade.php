@@ -1,15 +1,18 @@
 <x-app-layout title="Classes with a coach, lesson by lesson">
-    <div class="px-5 pt-6 pb-10 sm:px-0 sm:pt-12 sm:pb-14">
-        <h1 class="max-w-3xl sm:text-6xl lg:text-7xl"><span class="block">Join a class.</span> <span class="block">Do the next lesson.</span></h1>
-        <p class="mt-6 max-w-xl text-lg">Small classes with a coach. Every course opens one lesson at a time, so you always know what to do next.</p>
-        <div class="mt-8 flex flex-wrap gap-3">
-            @auth
-                <x-button :href="route('dashboard')" variant="brass">Go to my page</x-button>
-            @else
-                <x-button :href="route('register')" variant="brass">Register</x-button>
-                <x-button :href="route('login')" variant="quiet">Log in</x-button>
-            @endauth
+    <div class="grid items-end gap-x-10 gap-y-8 px-5 pt-6 sm:px-0 sm:pt-10 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)]">
+        <div class="lg:pb-14">
+            <h1 class="sm:text-6xl"><span class="block">Join a class.</span> <span class="block">Do the next lesson.</span></h1>
+            <p class="mt-6 max-w-xl text-lg">Small classes with a coach. Every course opens one lesson at a time, so you always know what to do next.</p>
+            <div class="mt-8 flex flex-wrap gap-3">
+                @auth
+                    <x-button :href="route('dashboard')" variant="brass">Go to my page</x-button>
+                @else
+                    <x-button :href="route('register')" variant="brass">Register</x-button>
+                    <x-button :href="route('login')" variant="quiet">Log in</x-button>
+                @endauth
+            </div>
         </div>
+        <x-desk class="mx-auto w-full max-w-72 sm:max-w-md" />
     </div>
 
     {{-- A lesson you can try. x-text shows the words as text, never as HTML. --}}
@@ -42,12 +45,11 @@
             @if ($classes->isEmpty())
                 <p class="mt-5 border-t border-seam pt-5">New classes are being planned. Register now to join them when they open.</p>
             @else
-                <ul class="rows mt-5">
+                <ul class="mt-5">
                     @foreach ($classes as $class)
-                        <li>
-                            <h3>{{ $class->name }}</h3>
-                            <p>With {{ $class->coach->name }}, from {{ $class->start->format('j F') }}. {{ $class->priceLabel() }}, {{ $class->seats > 0 ? $class->seats.' '.Str::plural('seat', $class->seats).' left' : 'full' }}.</p>
-                        </li>
+                        <x-book :number="$class->id" :title="$class->name">
+                            <p>With {{ $class->coach->name }}, from {{ $class->start->format('j F') }}<br>{{ $class->priceLabel() }}, {{ $class->seats > 0 ? $class->seats.' '.Str::plural('seat', $class->seats).' left' : 'full' }}</p>
+                        </x-book>
                     @endforeach
                 </ul>
             @endif

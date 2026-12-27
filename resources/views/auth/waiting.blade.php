@@ -1,4 +1,5 @@
 <x-app-layout title="Waiting for approval" narrow>
+    <x-desk class="mx-auto max-w-64" />
     <section class="sheet sm:px-12">
         <h1>Your registration is in</h1>
         <p class="mt-5">An admin looks at it next. When you are approved, you get an email with a link to set your password. There is nothing else to do now.</p>

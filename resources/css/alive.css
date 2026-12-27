@@ -1,0 +1,136 @@
+/*
+  What makes the room feel lived in: light that follows the hour, a desk with a
+  lamp, classes as books, and motion that answers what someone just did.
+*/
+
+/* The hour of the visitor, set in the head of the page. Evening is the default. */
+:root {
+  --sky: #e2906c;
+  --sun: #ffd9a0;
+  --sun-y: 62px;
+}
+
+[data-light='morning'] {
+  --color-room: #1b525c;
+  --color-shelf: #25636e;
+  --color-seam: #427c86;
+  --sky: #f6cfae;
+  --sun: #fff1c9;
+  --sun-y: 40px;
+}
+
+[data-light='day'] {
+  --color-room: #14574a;
+  --color-shelf: #1e695a;
+  --color-seam: #3d8273;
+  --sky: #9fd3e6;
+  --sun: #fff1b8;
+  --sun-y: 0px;
+}
+
+[data-light='night'] {
+  --color-room: #132c40;
+  --color-shelf: #1d3c54;
+  --color-seam: #3a5b75;
+  --sky: #0c1a2b;
+  --sun: #eef2e2;
+  --sun-y: 6px;
+}
+
+@layer components {
+  /* The desk scene. It stands on the edge of the sheet below it. */
+  .desk { @apply relative; }
+  .desk svg { @apply block w-full; }
+  .desk .sun { transform: translateY(var(--sun-y)); }
+  .desk .stars { opacity: 0; }
+  [data-light='night'] .desk .stars { opacity: 1; }
+
+  .desk .cone { fill: rgb(255 224 140 / 0.24); }
+  .desk .bulb { fill: #fff3c4; }
+  .desk .steam { opacity: 0; }
+
+  [data-lamp='off'] .desk .cone { opacity: 0; }
+  [data-lamp='off'] .desk .bulb { fill: #7d8a80; }
+  [data-lamp='off'] .sheet { filter: brightness(0.9); }
+
+  /* A class is a book lying on a stack. */
+  .book {
+    --heading: var(--color-ink);
+    --muted: var(--color-ink);
+    --track: rgb(16 40 31 / 0.2);
+    --mark: var(--color-ink);
+    @apply relative rounded-md py-4 pr-8 pl-10 text-ink sm:mr-(--in) sm:ml-(--out);
+    background-color: var(--spine);
+  }
+
+  .book + .book { @apply mt-1; }
+
+  /* The two bands printed on a spine. */
+  .book::before,
+  .book::after {
+    content: '';
+    @apply absolute inset-y-0 w-1.5;
+    background-color: rgb(16 40 31 / 0.22);
+  }
+
+  .book::before { @apply left-4; }
+  .book::after { @apply right-3; }
+
+  .book:nth-child(4n + 1) { --out: 0rem; --in: 1.5rem; }
+  .book:nth-child(4n + 2) { --out: 1.25rem; --in: 0rem; }
+  .book:nth-child(4n + 3) { --out: 0.5rem; --in: 2.25rem; }
+  .book:nth-child(4n) { --out: 1.75rem; --in: 0.75rem; }
+
+  /* The link covers the whole book. */
+  .book a::after { content: ''; @apply absolute inset-0 z-1 rounded-md; }
+  .book:has(a:focus-visible) { outline: 3px solid var(--line-focus, #fff); outline-offset: 3px; z-index: 1; }
+  .sheet .book { --line-focus: var(--color-ink); }
+  .book a:focus-visible { outline: none; }
+
+  /* The line between the steps of a course. It is solid as far as you came. */
+  .step { @apply relative; }
+  .step:not(:last-child)::before {
+    content: '';
+    @apply absolute top-10 -bottom-3 left-[0.5625rem] w-0.5 rounded-full;
+    background-color: var(--line);
+  }
+  .step[data-finished]:not(:last-child)::before { background-color: var(--heading); }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition { navigation: auto; }
+  ::view-transition-group(root) { animation-duration: 180ms; }
+
+  .desk .cone, .desk .bulb { transition: opacity 200ms, fill 200ms; }
+  .sheet { transition: filter 250ms; }
+
+  /* The steam stops with the lamp, so there is a way to stop it. */
+  .desk .steam { animation: steam 4s ease-in-out infinite; }
+  .desk .steam:nth-of-type(2) { animation-delay: 1.6s; }
+  [data-lamp='off'] .desk .steam { animation: none; }
+
+  .book { transition: translate 180ms ease-out; }
+  .book:has(a:hover), .book:has(a:focus-visible) { translate: 0.75rem 0; }
+
+  .button:active { translate: 0 2px; }
+
+  .fill { transform-origin: left; animation: fill 900ms cubic-bezier(0.2, 0.7, 0.2, 1) 150ms backwards; }
+
+  .step[aria-current] .dot { animation: glow 1.4s ease-out 600ms 2; }
+
+  /* Only for the lesson that was finished a moment ago. */
+  .step[data-just] .dot { animation: pop 450ms ease-out 250ms backwards; }
+  .step[data-just] .dot path { stroke-dasharray: 12; animation: draw 350ms ease-out 550ms backwards; }
+  .step[data-just]:not(:last-child)::before { transform-origin: top; animation: grow 500ms ease-out 800ms backwards; }
+}
+
+@keyframes steam {
+  0% { opacity: 0; transform: translateY(6px); }
+  40% { opacity: 0.7; }
+  100% { opacity: 0; transform: translateY(-14px); }
+}
+@keyframes fill { from { transform: scaleX(0); } }
+@keyframes glow { from { box-shadow: 0 0 0 0 rgb(239 193 82 / 0.7); } to { box-shadow: 0 0 0 14px rgb(239 193 82 / 0); } }
+@keyframes pop { from { scale: 0.4; } 60% { scale: 1.25; } }
+@keyframes draw { from { stroke-dashoffset: 12; } }
+@keyframes grow { from { transform: scaleY(0); } }

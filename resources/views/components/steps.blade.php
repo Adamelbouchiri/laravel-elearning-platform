@@ -4,7 +4,7 @@
     $openIds = auth()->user()->openLessonIds($course, $finishedIds);
     $here = $currentId ?? $course->lessons->whereIn('id', $openIds)->whereNotIn('id', $finishedIds)->first()?->id;
     $allFinished = $course->lessons->isNotEmpty() && $course->lessons->whereNotIn('id', $finishedIds)->isEmpty();
-    $dot = 'mt-1 flex size-5 items-center justify-center rounded-full border-2';
+    $dot = 'dot mt-1 flex size-5 items-center justify-center rounded-full border-2';
     $filled = 'border-(--heading) bg-(--heading) text-(--surface)';
     $brass = 'border-ink bg-brass text-ink';
     $hollow = 'border-(--muted)';
@@ -17,7 +17,8 @@
             $isHere = $lesson->id === $here;
             $previous = $loop->first ? null : $course->lessons[$loop->index - 1]->name;
         @endphp
-        <li class="grid grid-cols-[1.25rem_1fr] gap-4 py-3" @if ($isHere) aria-current="step" @endif>
+        <li class="step grid grid-cols-[1.25rem_1fr] gap-4 py-3" @if ($isHere) aria-current="step" @endif
+            @if ($finished) data-finished @endif @if (session('finished') === $lesson->id) data-just @endif>
             <span aria-hidden="true" @class([$dot, $brass => $isHere, $filled => $finished && ! $isHere, $hollow => ! $finished && ! $isHere])>
                 @if ($finished)
                     <svg viewBox="0 0 12 12" class="size-3" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6.5 5 9l5-6"/></svg>
@@ -45,7 +46,7 @@
         </li>
     @endforeach
     @if ($course->project)
-        <li class="grid grid-cols-[1.25rem_1fr] gap-4 py-3">
+        <li class="step grid grid-cols-[1.25rem_1fr] gap-4 py-3" @if (session('completed') === $course->id) data-just @endif>
             <span aria-hidden="true" @class([$dot, $filled => $isCompleted, $brass => $allFinished && ! $isCompleted, $hollow => ! $allFinished && ! $isCompleted])>
                 @if ($isCompleted)
                     <svg viewBox="0 0 12 12" class="size-3" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6.5 5 9l5-6"/></svg>

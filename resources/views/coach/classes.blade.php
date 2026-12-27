@@ -7,16 +7,15 @@
         @if ($classes->isEmpty())
             <x-empty title="You have no classes yet" class="mt-6">Create a class first. Then add courses, and lessons to each course.</x-empty>
         @else
-            <ul class="rows mt-8">
+            <ul class="mt-8">
                 @foreach ($classes as $class)
-                    <li class="grid gap-x-12 gap-y-2 sm:grid-cols-[1.5fr_1fr]">
-                        <div>
-                            <h2><a href="{{ route('classe.show', $class) }}" class="link">{{ $class->name }}</a></h2>
-                            <p class="muted mt-1">{{ $class->start->format('j F Y') }} to {{ $class->end->format('j F Y') }}</p>
-                        </div>
-                        <p>{{ $class->priceLabel() }}, {{ $class->courses_count }} {{ Str::plural('course', $class->courses_count) }}<br>
+                    <x-book :number="$class->id" :title="$class->name" :href="route('classe.show', $class)" level="h2">
+                        <div class="grid gap-x-12 gap-y-1 sm:grid-cols-[1.5fr_1fr]">
+                            <p>{{ $class->start->format('j F Y') }} to {{ $class->end->format('j F Y') }}</p>
+                            <p>{{ $class->priceLabel() }}, {{ $class->courses_count }} {{ Str::plural('course', $class->courses_count) }}<br>
                             {{ $class->users_count }} {{ Str::plural('student', $class->users_count) }}, {{ $class->seats }} {{ Str::plural('seat', $class->seats) }} left</p>
-                    </li>
+                        </div>
+                    </x-book>
                 @endforeach
             </ul>
             {{ $classes->links() }}

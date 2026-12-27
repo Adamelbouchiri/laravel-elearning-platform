@@ -6,7 +6,7 @@
         @endphp
         <section class="sheet lamp grid gap-x-16 gap-y-8 grid-cols-[minmax(0,1fr)] lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)]">
             <div>
-                <p class="muted">{{ $finishedIds ? 'Welcome back' : 'Welcome' }}, {{ auth()->user()->name }}. {{ $finishedIds ? 'Continue with' : 'Start with' }}</p>
+                <p class="muted"><span data-greeting>{{ $finishedIds ? 'Welcome back' : 'Welcome' }}</span>, {{ auth()->user()->name }}. {{ $finishedIds ? 'Continue with' : 'Start with' }}</p>
                 <h1 class="mt-3 sm:text-6xl">{{ $lesson->name ?? 'Final project' }}</h1>
                 @if ($lesson)
                     <p class="mt-5 max-w-prose">{{ $lesson->description }}</p>
@@ -20,8 +20,9 @@
             <x-steps :course="$course" :finished-ids="$finishedIds" class="border-t border-crease pt-4 lg:border-0 lg:pt-0" />
         </section>
     @else
+        <x-desk class="mx-auto max-w-72 px-5 sm:mr-16 sm:ml-auto sm:max-w-80 sm:px-0" />
         <section class="sheet lamp">
-            <p class="muted">Welcome, {{ auth()->user()->name }}.</p>
+            <p class="muted"><span data-greeting>Welcome</span>, {{ auth()->user()->name }}.</p>
             @if ($classes->isEmpty())
                 <h1 class="mt-3">Choose your first class</h1>
                 <p class="mt-5 max-w-prose">Your lessons appear here as soon as you join a class. Some classes are free, others are paid.</p>
@@ -37,19 +38,18 @@
         @if ($classes->isNotEmpty())
             <section>
                 <h2 class="mb-4">My classes</h2>
-                <ul class="rows">
+                <ul>
                     @foreach ($classes->take(4) as $class)
-                        <li>
-                            <h3><a href="{{ route('myClass.show', $class) }}" class="hover:underline">{{ $class->name }}</a></h3>
+                        <x-book :number="$class->id" :title="$class->name" :href="route('myClass.show', $class)">
                             <p>Coach {{ $class->coach->name }}, {{ $class->start->isFuture() ? 'starts '.$class->start->format('j F') : 'until '.$class->end->format('j F') }}</p>
                             <x-progress class="mt-2" :label="'Progress in '.$class->name"
                                 :done="$class->courses->flatMap->lessons->whereIn('id', $finishedIds)->count()"
                                 :total="$class->courses->flatMap->lessons->count()" />
-                        </li>
+                        </x-book>
                     @endforeach
                 </ul>
                 @if ($classes->count() > 4)
-                    <a href="{{ route('userClasses.show') }}" class="link">All my classes</a>
+                    <p class="mt-5"><a href="{{ route('userClasses.show') }}" class="link">All my classes</a></p>
                 @endif
             </section>
         @endif

@@ -1,4 +1,5 @@
 <x-app-layout title="Log in" narrow>
+    <x-desk class="mx-auto max-w-64 max-sm:hidden" />
     <section class="sheet sm:px-12">
         <h1>Log in</h1>
         <form method="POST" action="{{ route('login') }}" class="mt-8 grid gap-5">

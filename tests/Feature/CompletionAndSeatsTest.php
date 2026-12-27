@@ -37,6 +37,17 @@ test('the last lesson completes a course without a project', function () {
     $this->get(route('user.profile'))->assertSee('Completed on 4 March 2030');
 });
 
+test('the page celebrates once, right after the course is completed', function () {
+    $course = makeCourse($class = makeClass(), lessons: 1);
+    enroll($student = makeUser(), $class);
+    $this->actingAs($student);
+    $page = route('myCourse.show', $course);
+
+    $this->followingRedirects()->post(route('lesson.complete'), ['lesson_id' => $course->lessons[0]->id])
+        ->assertSee('data-celebrate', false)->assertSee('data-just', false);
+    $this->get($page)->assertDontSee('data-celebrate', false)->assertDontSee('data-just', false);
+});
+
 test('the last lesson does not complete a course that has a project', function () {
     $student = makeUser();
     $course = makeCourse($class = makeClass(), lessons: 1);

@@ -8,13 +8,12 @@
         @if ($class->courses->isEmpty())
             <x-empty title="No courses yet">Your coach is still preparing this class. Come back when it starts.</x-empty>
         @else
-            <ul class="rows">
+            <ul>
                 @foreach ($class->courses as $course)
-                    <li class="grid gap-x-12 gap-y-3 sm:grid-cols-[1.5fr_1fr]">
-                        <h3><a href="{{ route('myCourse.show', $course) }}" class="link">{{ $course->name }}</a></h3>
+                    <x-book :number="$course->id" :title="$course->name" :href="route('myCourse.show', $course)">
                         <x-progress :label="'Progress in '.$course->name"
                             :done="$course->lessons->whereIn('id', $finishedIds)->count()" :total="$course->lessons->count()" />
-                    </li>
+                    </x-book>
                 @endforeach
             </ul>
         @endif

@@ -80,6 +80,6 @@ class CourseController extends Controller
 
         $student->completeCourse($course);
 
-        return back()->with('success', "Correct. You completed {$course->name}.");
+        return back()->with('completed', $course->id)->with('success', "Correct. You completed {$course->name}.");
     }
 }

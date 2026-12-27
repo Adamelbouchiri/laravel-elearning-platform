@@ -1,4 +1,5 @@
 <x-app-layout title="Register" narrow>
+    <x-desk class="mx-auto max-w-64 max-sm:hidden" />
     <section class="sheet sm:px-12">
         <h1>Register</h1>
         <p class="mt-4">We check every registration. After that, you get an email with a link to set your password.</p>

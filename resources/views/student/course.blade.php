@@ -3,7 +3,7 @@
     <section class="sheet">
         <h1>{{ $course->name }}</h1>
         @if ($isCompleted)
-            <p class="mt-4"><x-badge tone="done">Course completed</x-badge></p>
+            <p class="mt-4" @if (session('completed') === $course->id) data-celebrate @endif><x-badge tone="done">Course completed</x-badge></p>
         @endif
 
         @if ($course->lessons->isEmpty())
