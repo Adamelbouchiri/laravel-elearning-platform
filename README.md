@@ -39,7 +39,7 @@ Built with Laravel 13, Blade, Tailwind CSS 4, Alpine.js, Stripe Checkout and Pes
 - Continue with the next lesson straight from the dashboard
 - Find a class in the calendar, join a free one or pay for a paid one
 - Watch videos, look at images and read PDFs, in the order the coach chose
-- Answer the final project to complete a course
+- Finish the lessons, and the final project if there is one, to complete a course
 
 **Coach**
 
@@ -165,9 +165,7 @@ This started as my final project. Later I went back, looked for what was wrong, 
 
 ## What is still missing
 
-- **Refunds are manual.** If a payment arrives after the seat was given back, the app writes a critical log entry and someone has to refund it in Stripe.
-- **A course without a final project is never marked as completed.**
-- **A seat stays taken when a student deletes their account.**
+- **Refunds are manual.** If a payment arrives after the seat was given back or the account was deleted, the app writes a critical log entry and someone has to refund it in Stripe.
 - **Classes cannot be edited, and classes, courses and lessons cannot be deleted.**
 - **The final project is one question with one exact answer.** A coach can read the answers but not grade them.
 - **Emails are sent during the request.** A queue would make approving faster.

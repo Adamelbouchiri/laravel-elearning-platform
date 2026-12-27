@@ -18,7 +18,7 @@
                         <h2>Final project</h2>
                         <p class="mt-4 font-serif text-xl">{{ Str::finish($course->project->question, '?') }}</p>
                         @if ($isCompleted)
-                            <p class="mt-4">You answered this correctly and completed the course.</p>
+                            <p class="mt-4">You completed this course, so there is nothing left to answer.</p>
                         @else
                             <form method="POST" action="{{ route('course.checkProject') }}" class="mt-6">
                                 @csrf

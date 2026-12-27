@@ -114,6 +114,12 @@ class CheckoutService
                 // The seat is gone or the account was deleted: someone must refund this.
                 Log::critical('Payment received that needs a refund', ['payment' => $payment->id]);
 
+                // A deleted account still holds its seat here.
+                if ($payment->status === PaymentStatus::Pending) {
+                    $payment->update(['status' => PaymentStatus::Cancelled]);
+                    $this->enrollment->releaseSeat($class);
+                }
+
                 return;
             }
 

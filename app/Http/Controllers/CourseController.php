@@ -78,10 +78,7 @@ class CourseController extends Controller
             return back()->withInput()->with('error', 'That is not the answer yet. Look at the lessons again and try once more.');
         }
 
-        // Keep the first date when someone answers again.
-        if (! $student->courses()->whereKey($course->id)->wherePivot('completed', true)->exists()) {
-            $student->courses()->syncWithoutDetaching([$course->id => ['completed' => true, 'completed_at' => now()]]);
-        }
+        $student->completeCourse($course);
 
         return back()->with('success', "Correct. You completed {$course->name}.");
     }

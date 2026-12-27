@@ -119,6 +119,14 @@ class User extends Authenticatable
         return $lessonIds !== [] && array_diff($lessonIds, $this->finishedLessonIds($course)) === [];
     }
 
+    /** Marks the course as completed, and keeps the first date when it already was. */
+    public function completeCourse(Course $course): void
+    {
+        if (! $this->courses()->whereKey($course->id)->wherePivot('completed', true)->exists()) {
+            $this->courses()->syncWithoutDetaching([$course->id => ['completed' => true, 'completed_at' => now()]]);
+        }
+    }
+
     public function lessons(): BelongsToMany
     {
         return $this->belongsToMany(Lesson::class, 'user_lessons')->withPivot('isDone')->withTimestamps();

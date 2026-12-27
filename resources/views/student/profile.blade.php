@@ -5,7 +5,7 @@
 
         <h2 class="mt-12 mb-4">Completed courses</h2>
         @if ($courses->isEmpty())
-            <x-empty title="No completed courses yet">A course is completed when you finish its lessons and answer the final project.
+            <x-empty title="No completed courses yet">A course is completed when you finish its lessons and, if it has one, the final project.
                 <x-slot:action><x-button :href="route('dashboard')">Go to my next lesson</x-button></x-slot:action>
             </x-empty>
         @else

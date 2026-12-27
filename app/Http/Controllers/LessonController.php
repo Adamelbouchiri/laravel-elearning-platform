@@ -78,11 +78,19 @@ class LessonController extends Controller
         $lesson = Lesson::findOrFail($request->validated('lesson_id'));
         $request->user()->lessons()->syncWithoutDetaching([$lesson->id => ['isDone' => true]]);
 
-        $lessons = $lesson->course->lessons;
+        $course = $lesson->course;
+        $isCompleted = ! $course->project && $request->user()->hasFinishedLessonsOf($course);
+
+        // With a final project, the right answer completes the course instead.
+        if ($isCompleted) {
+            $request->user()->completeCourse($course);
+        }
+
+        $lessons = $course->lessons;
         $next = $lessons->get($lessons->search(fn (Lesson $other) => $other->is($lesson)) + 1);
 
-        return ($next ? redirect()->route('myLesson.show', $next) : redirect()->route('myCourse.show', $lesson->course_id))
-            ->with('success', "You finished {$lesson->name}.");
+        return ($next ? redirect()->route('myLesson.show', $next) : redirect()->route('myCourse.show', $course))
+            ->with('success', $isCompleted ? "You finished {$lesson->name} and completed {$course->name}." : "You finished {$lesson->name}.");
     }
 
     /**
