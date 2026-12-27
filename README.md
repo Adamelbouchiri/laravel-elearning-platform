@@ -24,9 +24,13 @@ Built with Laravel 13, Blade, Tailwind CSS 4, Alpine.js, Stripe Checkout and Pes
 
 ![Course editor with lessons and the final project](docs/screenshots/coach-course.png)
 
-**Admin: people waiting for approval**
+**Admin: approvals, registrations, seats and payments at a glance**
 
-![Approvals page](docs/screenshots/admin-approvals.png)
+![Overview page of the admin](docs/screenshots/admin-overview.png)
+
+**A certificate for every completed course, ready to print**
+
+![Certificate](docs/screenshots/certificate.png)
 
 **Start page, with a small lesson to try**
 
@@ -40,6 +44,7 @@ Built with Laravel 13, Blade, Tailwind CSS 4, Alpine.js, Stripe Checkout and Pes
 - Find a class in the calendar, join a free one or pay for a paid one
 - Watch videos, look at images and read PDFs, in the order the coach chose
 - Finish the lessons, and the final project if there is one, to complete a course
+- Collect a book on the desk for every completed course, and print its certificate
 
 **Coach**
 
@@ -50,6 +55,7 @@ Built with Laravel 13, Blade, Tailwind CSS 4, Alpine.js, Stripe Checkout and Pes
 
 **Admin**
 
+- See registrations per week, how full the classes are and the latest payments
 - Approve new registrations
 - Search users and change a student into a coach, or back
 - Plan master classes
