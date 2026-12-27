@@ -26,7 +26,7 @@ class AccountApproved extends Mailable
     public function content(): Content
     {
         return new Content(
-            view: 'mail.account-approved',
+            markdown: 'mail.account-approved',
             with: [
                 'days' => self::LINK_VALID_DAYS,
                 'url' => URL::temporarySignedRoute(

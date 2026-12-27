@@ -113,4 +113,9 @@ return [
         'name' => env('MAIL_FROM_NAME', 'Example'),
     ],
 
+    'markdown' => [
+        'theme' => 'lamp',
+        'paths' => [resource_path('views/vendor/mail')],
+    ],
+
 ];
