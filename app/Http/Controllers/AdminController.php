@@ -2,12 +2,9 @@
 
 namespace App\Http\Controllers;
 
-use App\Mail\PasswordMailer;
+use App\Mail\AccountApproved;
 use App\Models\User;
-use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Mail;
-use Illuminate\Support\Str;
 
 class AdminController extends Controller
 {
@@ -27,17 +24,16 @@ class AdminController extends Controller
 
     public function approveUser(User $user) {
 
-        $pass = Str::random(12);
-        
-        $passwordHashed = bcrypt($pass);
-        $user->password = $passwordHashed;
+        if ($user->isApproved) {
+            return back()->with('error', 'This user is already approved.');
+        }
+
         $user->isApproved = true;
         $user->save();
 
-        Mail::to($user->email)->send(new PasswordMailer($pass));
+        Mail::to($user->email)->send(new AccountApproved($user));
 
-        // Auth::login($user);
-        return back()->with('success', 'User is accepted Successfully');
+        return back()->with('success', 'User approved. We sent them a link to set a password.');
     }
 
     public function coachUser(User $user) {

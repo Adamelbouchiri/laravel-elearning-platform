@@ -8,6 +8,7 @@ use App\Http\Controllers\Auth\NewPasswordController;
 use App\Http\Controllers\Auth\PasswordController;
 use App\Http\Controllers\Auth\PasswordResetLinkController;
 use App\Http\Controllers\Auth\RegisteredUserController;
+use App\Http\Controllers\Auth\SetPasswordController;
 use App\Http\Controllers\Auth\VerifyEmailController;
 use Illuminate\Support\Facades\Route;
 
@@ -33,6 +34,15 @@ Route::middleware('guest')->group(function () {
 
     Route::post('reset-password', [NewPasswordController::class, 'store'])
         ->name('password.store');
+
+    // First password after approval. The controller checks the signature so it
+    // can explain an expired link instead of showing a bare 403.
+    Route::middleware('throttle:10,1')->group(function () {
+        Route::get('set-password/{user}', [SetPasswordController::class, 'create'])
+            ->name('password.setup');
+
+        Route::post('set-password/{user}', [SetPasswordController::class, 'store']);
+    });
 });
 
 Route::middleware(['auth', 'approved'])->group(function () {
