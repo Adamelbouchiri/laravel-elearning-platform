@@ -78,13 +78,14 @@
     <div class="flex mt-8 px-[50px] items-center h-[75vh] justify-center gap-32 mb-20">
         <div class="w-[420px]">
             <h1 class="text-3xl font-bold text-[#94c4c6] tracking-wider mb-4">Check Our Master Classes</h1>
-            <p class="text-gray-400 tracking-wider mb-8">You can make your own master classes and share with others, also you can make some money from it</p>
+            <p class="text-gray-400 tracking-wider mb-8">Live sessions by our coaches.</p>
             <a href="#masterclasses"
                 class="px-6 py-3 bg-white text-[#94c4c6] font-semibold rounded-lg shadow-md hover:bg-[#94c4c6] hover:text-white hover:shadow-lg focus:outline-hidden focus:ring-2 focus:ring-offset-2 focus:ring-[#94c4c6] transition-all duration-300">Check
                 Master Classes</a>
         </div>
         <img class="up-down w-[500px] rounded-lg" src="{{ asset('storage/images/classes.png') }}" alt="landing">
     </div>
+    <div class="max-w-3xl mx-auto px-4">@include('layouts.flash')</div>
     <h1 class="text-4xl font-semibold text-center text-[#94c4c6] py-4 tracking-wider">Master Classes</h1>
 
     <div id="masterclasses" class="fade-in flex justify-center items-center">
@@ -146,7 +147,7 @@
                 slotMinTime: "09:00:00", 
                 slotMaxTime: "19:00:00",
                 nowIndicator: true, 
-                selectable: true, 
+                selectable: @json(Auth::user()->can('create', App\Models\MasterClass::class)),
                 selectMirror: true,
                 selectOverlap: false, 
                 weekends: true, 
@@ -179,14 +180,15 @@
                 },
 
                 eventContent: function(info) {
-                    console.log(info);
-                    
-                    return {
-                        html: `<div class='cursor-pointer'>
-                                    <p class='text-zinc-600 font-semibold'>Master Class From: </p>
-                                    <strong class=''>${info.event.extendedProps.name}</strong>
-                                </div>`
-                    };
+                    // textContent, never HTML: users choose their own name.
+                    const label = document.createElement('p');
+                    label.className = 'text-zinc-600 font-semibold';
+                    label.textContent = 'Master Class From:';
+
+                    const name = document.createElement('strong');
+                    name.textContent = info.event.extendedProps.name;
+
+                    return { domNodes: [label, name] };
                 }
 
             });

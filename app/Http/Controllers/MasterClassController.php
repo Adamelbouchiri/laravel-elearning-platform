@@ -3,8 +3,10 @@
 namespace App\Http\Controllers;
 
 use App\Models\MasterClass;
+use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Gate;
 
 class MasterClassController extends Controller
 {
@@ -42,15 +44,17 @@ class MasterClassController extends Controller
      */
     public function store(Request $request)
     {
+        Gate::authorize('create', MasterClass::class);
+
         $request->validate([
-            "start" => "required",
-            "end" => "required"
+            'start' => 'required|date|after_or_equal:today',
+            'end' => 'required|date|after:start',
         ]);
 
         MasterClass::create([
             "name" => Auth::user()->name,
-            "start" => $request->start . ":00",
-            "end" => $request->end . ":00"
+            "start" => Carbon::parse($request->start)->format('Y-m-d\TH:i:s'),
+            "end" => Carbon::parse($request->end)->format('Y-m-d\TH:i:s')
         ]);
 
         return back();

@@ -163,13 +163,21 @@
                 },
 
                 eventContent: function(info) {
+                    // textContent, never HTML: coaches choose the class name.
+                    const line = (tag, text) => {
+                        const element = document.createElement(tag);
+                        element.className = 'block cursor-pointer';
+                        element.textContent = text;
+                        return element;
+                    };
+                    const { seats, premium } = info.event.extendedProps;
+
                     return {
-                        html: `<div class='cursor-pointer'>
-                                    <strong class=''>${info.event.title}</strong>
-                                    <br/>
-                                    <p class='mt-2'>Available Seats: <span class='font-bold text-md'>${info.event.extendedProps.seats}</span></p>
-                                    <p class='mt-2 font-semibold'>${info.event.extendedProps.premium ? 'Premium <i class="fa-solid fa-money-bill"></i>' : ''}</p>
-                                </div>`
+                        domNodes: [
+                            line('strong', info.event.title),
+                            line('p', `Available Seats: ${seats}`),
+                            ...(premium ? [line('p', 'Premium')] : []),
+                        ],
                     };
                 }
             });
