@@ -49,6 +49,15 @@ class LoginRequest extends FormRequest
             ]);
         }
 
+        // The password is right, so it is safe to say why the login is refused.
+        if (! Auth::user()->isApproved) {
+            Auth::guard('web')->logout();
+
+            throw ValidationException::withMessages([
+                'email' => 'Your account is still waiting for approval. We will email you when it is ready.',
+            ]);
+        }
+
         RateLimiter::clear($this->throttleKey());
     }
 

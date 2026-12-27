@@ -1,5 +1,10 @@
 <?php
 
+use App\Models\Classe;
+use App\Models\Course;
+use App\Models\Lesson;
+use App\Models\User;
+
 /*
 |--------------------------------------------------------------------------
 | Test Case
@@ -41,7 +46,53 @@ expect()->extend('toBeOne', function () {
 |
 */
 
-function something()
+function makeUser(string $role = 'user', array $attributes = []): User
 {
-    // ..
+    return User::factory()->create(['role' => $role, 'isApproved' => true, ...$attributes]);
+}
+
+function makeClass(array $attributes = []): Classe
+{
+    return Classe::create([
+        'name' => 'Web Basics',
+        'seats' => 5,
+        'coach_id' => $attributes['coach_id'] ?? makeUser('coach')->id,
+        'isPremium' => false,
+        'start' => now()->addDay(),
+        'end' => now()->addMonth(),
+        ...$attributes,
+    ]);
+}
+
+function makePaidClass(array $attributes = []): Classe
+{
+    return makeClass(['isPremium' => true, 'price' => 4500, 'currency' => 'usd', ...$attributes]);
+}
+
+function makeCourse(Classe $class, int $lessons = 0): Course
+{
+    $course = Course::create(['name' => 'HTML', 'classe_id' => $class->id]);
+
+    for ($i = 1; $i <= $lessons; $i++) {
+        makeLesson($course, ['name' => "Lesson {$i}"]);
+    }
+
+    return $course->load('lessons');
+}
+
+function makeLesson(Course $course, array $attributes = []): Lesson
+{
+    return Lesson::create([
+        'name' => 'Lesson',
+        'description' => 'About this lesson',
+        'course_id' => $course->id,
+        'content' => 'file.png',
+        ...$attributes,
+    ]);
+}
+
+/** Puts a student in a class directly, without going through the app. */
+function enroll(User $student, Classe $class, bool $paid = false): void
+{
+    $student->classes()->attach($class, ['isPaid' => $paid]);
 }

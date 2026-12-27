@@ -2,10 +2,8 @@
 
 namespace App\Http\Middleware;
 
-use App\Models\User;
 use Closure;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Auth;
 use Symfony\Component\HttpFoundation\Response;
 
 class ApprovedMiddleware
@@ -17,9 +15,7 @@ class ApprovedMiddleware
      */
     public function handle(Request $request, Closure $next): Response
     {
-        $user = User::where("id", Auth::user()->id)->first();
-
-        if ($user && $user->isApproved == true) {
+        if ($request->user()?->isApproved) {
             return $next($request);
         }
 
