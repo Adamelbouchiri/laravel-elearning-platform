@@ -4,7 +4,10 @@ namespace App\Http\Controllers;
 
 use App\Models\Classe;
 use App\Models\User;
+use Carbon\Carbon;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Gate;
 
 class ClasseController extends Controller
 {
@@ -18,7 +21,7 @@ class ClasseController extends Controller
 
     public function showClasses()
     {
-        $classes = Classe::all();
+        $classes = Auth::user()->taughtClasses;
 
         return view('coach.showClasses', compact('classes'));
     }
@@ -40,37 +43,20 @@ class ClasseController extends Controller
 
         request()->validate([
             'name' => 'required',
-            'seats' => 'required|integer|max:10',
+            'seats' => 'required|integer|min:1|max:10',
             'premium' => 'required|boolean',
-            'coach_id' => 'required',
-            'startTime' => 'required|date|before:endTime',
+            'startTime' => 'required|date|after_or_equal:today',
             'endTime' => 'required|date|after:startTime',
         ]);
 
-        $startTime = $request->startTime;
-        $endTime = $request->endTime;
+        Auth::user()->taughtClasses()->create([
+            'name' => $request->name,
+            'seats' => $request->seats,
+            'isPremium' => $request->premium,
+            'start' => Carbon::parse($request->startTime),
+            'end' => Carbon::parse($request->endTime),
+        ]);
 
-        $currentDate = date('Y-m-d');
-
-        $position1 = strpos($startTime, "T");
-        $startDate = substr($startTime, 0, $position1);
-
-        $position2 = strpos($endTime, "T");
-        $endDate = substr($endTime, 0, $position2);
-
-        if ($startDate < $currentDate || $endDate < $currentDate) {
-            return back()->with('error', 'Choose a date starting from today');
-        } else {
-            Classe::create([
-                'name' => $request->name,
-                'seats' => $request->seats,
-                'isPremium' => $request->premium,
-                'coach_id' => $request->coach_id,
-                'start' => $startDate,
-                'end' => $endDate,
-            ]);
-        }
-        
         return back()->with('success', 'Classe created successfully');
     }
 
@@ -81,12 +67,11 @@ class ClasseController extends Controller
             'class_id' => 'required',
         ]);
 
-        $class = Classe::where('id', $request->class_id)->first();
+        $class = Classe::findOrFail($request->class_id);
+        Gate::authorize('manage', $class);
+
         $user = User::where('id', $request->user_id)->first();
 
-        // dd($class->courses);
-
-        
         if ($class->seats === 0) {
             return back()->with('error', 'No seats available for this class');
         }
@@ -115,7 +100,9 @@ class ClasseController extends Controller
      */
     public function show(Classe $class)
     {
-        $users = User::where('role', 'user')->get();
+        Gate::authorize('manage', $class);
+
+        $users = User::where('role', 'user')->where('isApproved', true)->get();
         return view('coach.showSingleClass', compact('class', "users"));
     }
 

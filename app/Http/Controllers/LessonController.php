@@ -8,6 +8,7 @@ use App\Models\userLessons;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Gate;
 
 class LessonController extends Controller
 {
@@ -53,13 +54,14 @@ class LessonController extends Controller
      */
     public function store(Request $request)
     {
-        // dd($request->all());
         request()->validate([
             'name' => 'required',
             'description' => 'required',
             'course_id' => 'required',
             'content' => 'required|file|mimes:pdf,jpg,jpeg,png,mp4,avi,mov',
         ]);
+
+        Gate::authorize('manage', Course::findOrFail($request->course_id));
 
 
         $file = file_get_contents($request->content);
@@ -84,6 +86,8 @@ class LessonController extends Controller
      */
     public function show(Lesson $lesson)
     {
+        Gate::authorize('manage', $lesson);
+
         $extension = substr($lesson->content, -3);
         return view('coach.lesson', compact('lesson', 'extension'));
     }

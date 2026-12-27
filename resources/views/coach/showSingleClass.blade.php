@@ -62,7 +62,7 @@
                 </div>
 
             </div>
-            @can('coach-class', $class)
+            @can('manage', $class)
                 <div class="mt-6 bg-white shadow-lg py-4 px-8 rounded-lg">
                     <h2 class="text-2xl text-zinc-800 font-bold mb-4">Users To assign</h2>
                     @foreach ($users as $user)

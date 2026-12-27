@@ -57,27 +57,6 @@
                 </div>
 
             </div>
-            @can('coach-class', $class)
-                <div class="mt-6 bg-white shadow-lg py-4 px-8 rounded-lg">
-                    <h2 class="text-2xl text-zinc-800 font-bold mb-4">Users To assign</h2>
-                    @foreach ($users as $user)
-                        <div class="flex justify-between items-center py-4">
-                            <h3 class="text-lg tracking-wider font-bold capitalize text-[#94c4c6]">{{ $user->name }}</h3>
-                            <h4 class="text-md tracking-wider text-gray-400">{{ $user->email }}</h4>
-                            <form action="{{ route('class.assign') }}" method="POST">
-                                @csrf
-                                <input type="hidden" name="class_id" value="{{ $class->id }}" name="">
-                                <input type="hidden" name="user_id" value="{{ $user->id }}" name="">
-                                <button
-                                    class="px-6 py-2 bg-yellow-400 text-white font-semibold rounded-lg 
-                                shadow-md hover:bg-yellow-500 hover:shadow-lg focus:outline-hidden focus:ring-2
-                                focus:ring-offset-2 focus:ring-yellow-400 transition-all duration-300">Assign
-                                </button>
-                            </form>
-                        </div>
-                    @endforeach
-                </div>
-            @endcan
         </div>
         <div class="w-[400px]">
             <div class="pt-10">

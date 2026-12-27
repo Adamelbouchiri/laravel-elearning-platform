@@ -2,11 +2,13 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Classe;
 use App\Models\Course;
 use App\Models\FinalProject;
 use App\Models\userCourses;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Gate;
 
 class CourseController extends Controller
 {
@@ -31,11 +33,12 @@ class CourseController extends Controller
      */
     public function store(Request $request)
     {
-        // dd($request->all());
         request()->validate([
             'name' => 'required',
             'classe_id' => 'required',
         ]);
+
+        Gate::authorize('manage', Classe::findOrFail($request->classe_id));
 
         Course::create([
             'name' => $request->name,
@@ -53,6 +56,8 @@ class CourseController extends Controller
             'answer' => 'required',
             'course_id' => 'required',
         ]);
+
+        Gate::authorize('manage', Course::findOrFail($request->course_id));
 
         FinalProject::create([
             'question' => $request->question,
@@ -88,6 +93,8 @@ class CourseController extends Controller
      */
     public function show(Course $course)
     {
+        Gate::authorize('manage', $course);
+
         return view('coach.course', compact('course'));
     }
 

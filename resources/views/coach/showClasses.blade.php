@@ -40,7 +40,7 @@
                         <p class="text-gray-600 font-bold">Start: <span
                                 class="font-medium text-[#94c4c6]">{{ $class->start }}</span>
                         </p>
-                        @can('coach-class', $class)
+                        @can('manage', $class)
                             <a class="text-white transition duration-300 bg-zinc-600 px-4 py-2 hover:bg-zinc-700 rounded-lg"
                                 href="{{ route('classe.show', $class->id) }}">Go to this Class</a>
                         @endcan

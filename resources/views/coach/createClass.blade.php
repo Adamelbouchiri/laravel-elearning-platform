@@ -42,9 +42,6 @@
                             <option value="0">No</option>
                         </select>
 
-                        <!-- Coach ID -->
-                        <input type="hidden" id="coachId" name="coach_id" value="{{ Auth::user()->id }}"/>
-
                         <!-- Start Time -->
                     </div>
                     <div class="w-1/2">
