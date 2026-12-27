@@ -3,8 +3,10 @@
 use App\Models\Classe;
 use App\Models\Course;
 use App\Models\Lesson;
+use App\Models\Payment;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Tests\Support\FakeStripe;
 use Tests\TestCase;
 
 /*
@@ -97,4 +99,29 @@ function makeLesson(Course $course, array $attributes = []): Lesson
 function enroll(User $student, Classe $class, bool $paid = false): void
 {
     $student->classes()->attach($class, ['isPaid' => $paid]);
+}
+
+/** Sends a webhook the way Stripe does, signed with the given secret. */
+function sendWebhook(string $type, Payment $payment, array $session = [], string $secret = FakeStripe::WEBHOOK_SECRET)
+{
+    $payload = json_encode([
+        'id' => 'evt_fake',
+        'object' => 'event',
+        'type' => $type,
+        'data' => ['object' => [
+            'id' => $payment->stripe_session_id,
+            'object' => 'checkout.session',
+            'payment_status' => 'paid',
+            'amount_total' => $payment->amount,
+            'currency' => $payment->currency,
+            ...$session,
+        ]],
+    ]);
+    $time = time();
+    $signature = "t={$time},v1=".hash_hmac('sha256', "{$time}.{$payload}", $secret);
+
+    return test()->call('POST', '/stripe/webhook', [], [], [], [
+        'HTTP_STRIPE_SIGNATURE' => $signature,
+        'CONTENT_TYPE' => 'application/json',
+    ], $payload);
 }
