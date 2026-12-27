@@ -57,7 +57,7 @@
                     @csrf
                     <input type="hidden" name="lesson_id" value="{{ $lesson->id }}">
                     <button
-                        class="complete-btn mt-2 transition duration-200 bg-[#94c4c6] hover:bg-[#59b4b7] text-white font-bold py-2 px-4 rounded">Complete</button>
+                        class="complete-btn mt-2 transition duration-200 bg-[#94c4c6] hover:bg-[#59b4b7] text-white font-bold py-2 px-4 rounded-sm">Complete</button>
                 </form>
             @endCheckRole
         </div>

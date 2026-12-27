@@ -29,7 +29,7 @@
                     </p>
                     <div class="mt-6">
                         <a href="{{ route('classesCalendar.show') }}"
-                            class="bg-[#94c4c6] text-white transition duration-300 px-4 py-2 rounded-lg shadow hover:bg-[#5eb7ba] focus:outline-none focus:ring focus:ring-blue-300">
+                            class="bg-[#94c4c6] text-white transition duration-300 px-4 py-2 rounded-lg shadow-sm hover:bg-[#5eb7ba] focus:outline-hidden focus:ring-3 focus:ring-blue-300">
                             Join a class
                         </a>
                     </div>

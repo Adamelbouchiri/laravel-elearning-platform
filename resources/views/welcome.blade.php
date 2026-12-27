@@ -21,7 +21,7 @@
         @endif
     </head>
     <body class="font-sans antialiase">
-        <div style="background-image: url('{{ asset('storage/images/background.png') }}')" class="h-[100vh] bg-cover relative after:absolute after:w-full after:h-full after:top-0 after:left-0 after:bg-black after:opacity-70">
+        <div style="background-image: url('{{ asset('storage/images/background.png') }}')" class="h-screen bg-cover relative after:absolute after:w-full after:h-full after:top-0 after:left-0 after:bg-black after:opacity-70">
             <div class="relative top-[-30px] z-10 flex justify-center items-center h-full flex-col">
                 <h1 class="pb-8 text-zinc-200 text-3xl cursor-default font-bold tracking-wider text-center leading-10">Welcome To The Next Generation Of <br> <span class="text-4xl text-zinc-50">E-Learning Platforms</span></h1>
                 @if (Route::has('login'))
@@ -29,20 +29,20 @@
                     @auth
                             <a
                                 href="{{ url('/dashboard') }}"
-                                class="px-6 py-3 bg-[#94c4c6] text-white font-semibold rounded-lg shadow-md hover:bg-[#7da8aa] hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#94c4c6] transition-all duration-300">
+                                class="px-6 py-3 bg-[#94c4c6] text-white font-semibold rounded-lg shadow-md hover:bg-[#7da8aa] hover:shadow-lg focus:outline-hidden focus:ring-2 focus:ring-offset-2 focus:ring-[#94c4c6] transition-all duration-300">
                                     Dashboard
                             </a>
                         @else
                             <a
                                 href="{{ route('login') }}"
-                                class="px-6 py-3 bg-[#94c4c6] text-white font-semibold rounded-lg shadow-md hover:bg-[#7da8aa] hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#94c4c6] transition-all duration-300">
+                                class="px-6 py-3 bg-[#94c4c6] text-white font-semibold rounded-lg shadow-md hover:bg-[#7da8aa] hover:shadow-lg focus:outline-hidden focus:ring-2 focus:ring-offset-2 focus:ring-[#94c4c6] transition-all duration-300">
                                     Log in
                             </a>
         
                         @if (Route::has('register'))
                             <a
                                 href="{{ route('register') }}"
-                                class="px-6 py-3 bg-[#94c4c6] text-white font-semibold rounded-lg shadow-md hover:bg-[#7da8aa] hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#94c4c6] transition-all duration-300">
+                                class="px-6 py-3 bg-[#94c4c6] text-white font-semibold rounded-lg shadow-md hover:bg-[#7da8aa] hover:shadow-lg focus:outline-hidden focus:ring-2 focus:ring-offset-2 focus:ring-[#94c4c6] transition-all duration-300">
                                     Register
                             </a>
                         @endif

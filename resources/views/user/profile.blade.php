@@ -34,7 +34,7 @@
             <ul class="space-y-4">
                 @foreach ($courses as $course)
                     @if ($course->pivot->completed == true)
-                        <li class="bg-gray-100 p-4 rounded-lg shadow-sm flex justify-between items-center">
+                        <li class="bg-gray-100 p-4 rounded-lg shadow-xs flex justify-between items-center">
                             <div>
                                 <h3 class="text-lg font-semibold text-gray-700">{{ $course->name }}</h3>
                                 <p class="text-sm text-gray-500">Completed on: October 15, 2024</p>

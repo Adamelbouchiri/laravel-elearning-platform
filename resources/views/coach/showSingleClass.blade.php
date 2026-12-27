@@ -75,7 +75,7 @@
                                 <input type="hidden" name="user_id" value="{{ $user->id }}" name="">
                                 <button
                                     class="px-6 py-2 bg-yellow-400 text-white font-semibold rounded-lg 
-                                shadow-md hover:bg-yellow-500 hover:shadow-lg focus:outline-none focus:ring-2
+                                shadow-md hover:bg-yellow-500 hover:shadow-lg focus:outline-hidden focus:ring-2
                                 focus:ring-offset-2 focus:ring-yellow-400 transition-all duration-300">Assign
                                 </button>
                             </form>
@@ -107,7 +107,7 @@
     </div>
 
     <div id="modelConfirm"
-        class="fixed hidden z-50 inset-0 bg-gray-900 bg-opacity-60 overflow-y-auto h-full w-full px-4 ">
+        class="fixed hidden z-50 inset-0 bg-gray-900/60 overflow-y-auto h-full w-full px-4 ">
         <div class="relative top-40 mx-auto shadow-xl rounded-md bg-white max-w-md">
 
             <div class="flex justify-end p-2">
@@ -127,10 +127,10 @@
                     <label class="text-zinc-600 font-bold text-lg tracking-wider mb-2 block" for="name">Course
                         Name:</label>
                     <input id="name" type="text" name="name" placeholder="Enter Course Name"
-                        class="w-full rounded">
+                        class="w-full rounded-sm">
                     <input type="hidden" name="classe_id" value="{{ $class->id }}">
                     <button
-                        class="mt-4 block px-6 py-2 text-white bg-[#94c4c6] rounded-md shadow transition duration-200 hover:bg-[#51a9ac]"
+                        class="mt-4 block px-6 py-2 text-white bg-[#94c4c6] rounded-md shadow-sm transition duration-200 hover:bg-[#51a9ac]"
                         onclick="closeModal('modelConfirm')">Add</button>
                 </form>
             </div>

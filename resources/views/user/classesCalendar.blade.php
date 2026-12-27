@@ -81,7 +81,7 @@
             <h1 class="text-3xl font-bold text-[#94c4c6] tracking-wider mb-4">Trainding and Toprated Classes</h1>
             <p class="text-gray-400 tracking-wider mb-8">Learn new skills anytime with Top rated classes and coachs</p>
             <a href="#classes"
-                class="px-6 py-3 bg-white text-[#94c4c6] font-semibold rounded-lg shadow-md hover:bg-[#94c4c6] hover:text-white hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#94c4c6] transition-all duration-300">Check
+                class="px-6 py-3 bg-white text-[#94c4c6] font-semibold rounded-lg shadow-md hover:bg-[#94c4c6] hover:text-white hover:shadow-lg focus:outline-hidden focus:ring-2 focus:ring-offset-2 focus:ring-[#94c4c6] transition-all duration-300">Check
                 Available Classes</a>
         </div>
         <img class="up-down w-[500px] rounded-lg" src="{{ asset('storage/images/register.png') }}" alt="landing">
@@ -89,7 +89,7 @@
     <h1 class="text-4xl font-semibold text-center text-[#94c4c6] py-4 tracking-wider">Available Classes</h1>
     <div id="classes" class="fade-in flex justify-center items-center">
         <div id="calendar"
-            class="my-8 bg-white p-4 text-zinc-800 w-3/4 text-center h-[90vh] border-2 border-zinc-600 rounded">
+            class="my-8 bg-white p-4 text-zinc-800 w-3/4 text-center h-[90vh] border-2 border-zinc-600 rounded-sm">
 
         </div>
     </div>

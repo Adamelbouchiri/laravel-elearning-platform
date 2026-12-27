@@ -70,7 +70,7 @@
                                 <input type="hidden" name="user_id" value="{{ $user->id }}" name="">
                                 <button
                                     class="px-6 py-2 bg-yellow-400 text-white font-semibold rounded-lg 
-                                shadow-md hover:bg-yellow-500 hover:shadow-lg focus:outline-none focus:ring-2
+                                shadow-md hover:bg-yellow-500 hover:shadow-lg focus:outline-hidden focus:ring-2
                                 focus:ring-offset-2 focus:ring-yellow-400 transition-all duration-300">Assign
                                 </button>
                             </form>

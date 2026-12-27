@@ -48,7 +48,7 @@
             <td class="flex justify-center py-2 px-4 border border-gray-300">
                 <form action="{{ route('admin.approveUser',$user->id) }}" method="POST" class="flex items-center space-x-2">
                   @csrf
-                    <button type="submit" class="bg-green-500 text-white py-1 px-3 rounded hover:bg-green-600">Approve</button>
+                    <button type="submit" class="bg-green-500 text-white py-1 px-3 rounded-sm hover:bg-green-600">Approve</button>
                 </form>
             </td>
         </tr>

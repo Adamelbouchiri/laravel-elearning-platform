@@ -25,18 +25,18 @@
                         <div class="mb-4">
                             <label for="name" class="block text-gray-700 font-medium mb-2">Class Name</label>
                             <input type="text" id="name" name="name" placeholder="Enter class name"
-                                class="w-full p-3 border border-gray-300 rounded " />
+                                class="w-full p-3 border border-gray-300 rounded-sm " />
                         </div>
 
                         <!-- Seats -->
                         <div class="mb-4">
                             <label for="seats" class="block text-gray-700 font-medium mb-2">Seats</label>
                             <input type="number" min="1" max="10" id="seats" name="seats" placeholder="Enter number of seats"
-                                class="w-full p-3 border border-gray-300 rounded" />
+                                class="w-full p-3 border border-gray-300 rounded-sm" />
                         </div>
 
                         <label for="premium" class="block text-gray-700 font-medium mb-2">Premium</label>
-                        <select id="premium" name="premium" class="mb-4 w-full p-3 border border-gray-300 rounded">
+                        <select id="premium" name="premium" class="mb-4 w-full p-3 border border-gray-300 rounded-sm">
                             <option selected disabled value="">Select an option</option>
                             <option value="1">Yes</option>
                             <option value="0">No</option>
@@ -51,20 +51,20 @@
                         <div class="mb-4">
                             <label for="startTime" class="block text-gray-700 font-medium mb-2">Start Time</label>
                             <input type="datetime-local" id="startTime" name="startTime"
-                                class="w-full p-3 border border-gray-300 rounded" />
+                                class="w-full p-3 border border-gray-300 rounded-sm" />
                         </div>
                         <!-- End Time -->
                         <div class="mb-4">
                             <label for="endTime" class="block text-gray-700 font-medium mb-2">End Time</label>
                             <input type="datetime-local" id="endTime" name="endTime"
-                                class="w-full p-3 border border-gray-300 rounded" />
+                                class="w-full p-3 border border-gray-300 rounded-sm" />
                         </div>
                     </div>
                 </div>
 
                 <!-- Submit Button -->
                 <button type="submit"
-                    class="w-full transition duration-200 bg-[#94c4c6] hover:bg-[#68bfc2] text-white font-bold py-3 rounded focus:outline-none focus:shadow-outline">
+                    class="w-full transition duration-200 bg-[#94c4c6] hover:bg-[#68bfc2] text-white font-bold py-3 rounded-sm focus:outline-hidden focus:shadow-outline">
                     Create Class
                 </button>
             </form>

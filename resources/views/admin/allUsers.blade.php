@@ -63,7 +63,7 @@
             <td class="flex justify-center py-2 px-4 border border-gray-300">
                 <form action="{{ route('admin.coachUser',$user->id) }}" method="POST" class="flex items-center space-x-2">
                     @csrf
-                    <button type="submit" class="bg-yellow-500 text-white py-1 px-3 rounded hover:bg-yellow-600">Turn To coach</button>
+                    <button type="submit" class="bg-yellow-500 text-white py-1 px-3 rounded-sm hover:bg-yellow-600">Turn To coach</button>
                 </form>
             </td>
         </tr>

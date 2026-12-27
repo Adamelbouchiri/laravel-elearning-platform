@@ -42,13 +42,13 @@
                 @endif
                 <div id="lessons" class="space-y-4">
                     @foreach ($course->lessons as $lesson)
-                        <div class="bg-gray-100 p-4 rounded-md shadow">
+                        <div class="bg-gray-100 p-4 rounded-md shadow-sm">
                             <h3 class="text-lg font-medium">{{ $lesson->name }}</h3>
                             <p class="text-gray-600 mt-1">{{ $lesson->description }}.</p>
 
 
                             <a href="{{ route('lesson.show', $lesson->id) }}"
-                                class="transition duration-200 bg-[#94c4c6] mt-4 block w-fit hover:bg-[#59b4b7] text-white font-bold py-2 px-4 rounded">Check
+                                class="transition duration-200 bg-[#94c4c6] mt-4 block w-fit hover:bg-[#59b4b7] text-white font-bold py-2 px-4 rounded-sm">Check
                                 Your Lessons</a>
                         </div>
                     @endforeach
@@ -62,7 +62,7 @@
                                 <h1 class="text-2xl mb-4 font-semibold">{{ $course->project->question }}?</h1>
                                 <input type="hidden" name="project_id" value="{{ $course->project->id }}">
                                 <input type="text" name="answer"
-                                    class="w-full px-4 py-2 text-zinc-700 font-semibold rounded"
+                                    class="w-full px-4 py-2 text-zinc-700 font-semibold rounded-sm"
                                     placeholder="Enter an answer">
                             </div>
 
@@ -76,7 +76,7 @@
 
     {{-- lesson modal --}}
     <div id="modelConfirm"
-        class="fixed hidden z-50 inset-0 bg-gray-900 bg-opacity-60 overflow-y-auto h-full w-full px-4 ">
+        class="fixed hidden z-50 inset-0 bg-gray-900/60 overflow-y-auto h-full w-full px-4 ">
         <div class="relative top-40 mx-auto shadow-xl rounded-md bg-white max-w-md">
 
             <div class="flex justify-end p-2">
@@ -99,13 +99,13 @@
                             Name:
                         </label>
                         <input id="name" type="text" name="name" placeholder="Enter lesson name"
-                            class="w-full rounded">
+                            class="w-full rounded-sm">
                     </div>
                     <div class="mb-4">
                         <label class="text-zinc-600 font-bold text-lg tracking-wider mb-2 block"
                             for="name">Description:</label>
                         <input id="name" type="text" name="description" placeholder="Enter lesson description"
-                            class="w-full rounded">
+                            class="w-full rounded-sm">
                     </div>
                     <input type="hidden" name="course_id" value="{{ $course->id }}">
                     <div class="mb-4">
@@ -120,7 +120,7 @@
                         <img class="w-[150px]" id="filePreview" />
                     </div>
                     <button
-                        class="mt-4 block px-6 py-2 text-white bg-[#94c4c6] rounded-md shadow transition duration-200 hover:bg-[#51a9ac]"
+                        class="mt-4 block px-6 py-2 text-white bg-[#94c4c6] rounded-md shadow-sm transition duration-200 hover:bg-[#51a9ac]"
                         onclick="closeModal('modelConfirm')">Add</button>
                 </form>
             </div>
@@ -130,7 +130,7 @@
 
     {{-- final project modal --}}
     <div id="modelConfirm2"
-        class="fixed hidden z-50 inset-0 bg-gray-900 bg-opacity-60 overflow-y-auto h-full w-full px-4 ">
+        class="fixed hidden z-50 inset-0 bg-gray-900/60 overflow-y-auto h-full w-full px-4 ">
         <div class="relative top-40 mx-auto shadow-xl rounded-md bg-white max-w-md">
 
             <div class="flex justify-end p-2">
@@ -152,17 +152,17 @@
                         <label class="text-zinc-600 font-bold text-md tracking-wider mb-2 block" for="question">
                             Enter a question to be answered in the final project:</label>
                         <input id="question" type="text" name="question" placeholder="Enter a question"
-                            class="w-full rounded">
+                            class="w-full rounded-sm">
                     </div>
                     <div class="mb-4">
                         <label class="text-zinc-600 font-bold text-md tracking-wider mb-2 block" for="answer">
                             Enter an answer to the question in the final project:</label>
                         <input id="answer" type="text" name="answer" placeholder="Enter the answer"
-                            class="w-full rounded">
+                            class="w-full rounded-sm">
                     </div>
                     <input type="hidden" name="course_id" value="{{ $course->id }}">
                     <button
-                        class="mt-4 block px-6 py-2 text-white bg-[#94c4c6] rounded-md shadow transition duration-200 hover:bg-[#51a9ac]"
+                        class="mt-4 block px-6 py-2 text-white bg-[#94c4c6] rounded-md shadow-sm transition duration-200 hover:bg-[#51a9ac]"
                         onclick="closeModal('modelConfirm2')">Add</button>
                 </form>
             </div>

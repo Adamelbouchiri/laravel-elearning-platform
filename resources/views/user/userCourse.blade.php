@@ -33,14 +33,14 @@
                 <div id="lessons" class="space-y-4">
                     @foreach ($lessons as $lesson)
                         <div
-                            class="bg-gray-100 p-4 rounded-md shadow {{ $firstLesson || $lesson->pivot->current ? '' : 'opacity-50' }}">
+                            class="bg-gray-100 p-4 rounded-md shadow-sm {{ $firstLesson || $lesson->pivot->current ? '' : 'opacity-50' }}">
                             <h3 class="text-lg font-medium">{{ $lesson->name }}</h3>
                             <p class="text-gray-600 mt-1">{{ $lesson->description }}.</p>
 
 
                             @if ($lesson->id == $firstLesson || $lesson->pivot->current)
                                 <a href="{{ route('myLesson.show', $lesson->id) }}"
-                                    class="transition duration-200 bg-[#94c4c6] mt-4 block w-fit hover:bg-[#59b4b7] text-white font-bold py-2 px-4 rounded">Show</a>
+                                    class="transition duration-200 bg-[#94c4c6] mt-4 block w-fit hover:bg-[#59b4b7] text-white font-bold py-2 px-4 rounded-sm">Show</a>
                             @endif
 
                         </div>
@@ -58,7 +58,7 @@
                                     <input type="hidden" name="project_id" value="{{ $course->project->id }}">
                                     <input type="hidden" name="course_id" value="{{ $course->id }}">
                                     <input type="text" name="answer"
-                                        class="w-full px-4 py-2 text-zinc-700 font-semibold rounded"
+                                        class="w-full px-4 py-2 text-zinc-700 font-semibold rounded-sm"
                                         placeholder="Enter an answer">
                                 </div>
 

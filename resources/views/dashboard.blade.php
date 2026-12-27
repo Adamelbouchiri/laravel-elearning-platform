@@ -35,7 +35,7 @@
             <p class="text-gray-400 tracking-wider mb-8">Learn new skills anytime with our flexible and engaging
                 e-learning platform.</p>
             <a href="#about"
-                class="px-6 py-3 bg-white text-[#94c4c6] font-semibold rounded-lg shadow-md hover:bg-[#94c4c6] hover:text-white hover:shadow-lg focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-[#94c4c6] transition-all duration-300">About
+                class="px-6 py-3 bg-white text-[#94c4c6] font-semibold rounded-lg shadow-md hover:bg-[#94c4c6] hover:text-white hover:shadow-lg focus:outline-hidden focus:ring-2 focus:ring-offset-2 focus:ring-[#94c4c6] transition-all duration-300">About
                 Us</a>
         </div>
         <img class="up-down w-[500px] rounded-lg" src="{{ asset('storage/images/landing.png') }}" alt="landing">
@@ -108,14 +108,14 @@
 
     <div id="contact-us" class="fade-in flex flex-col md:flex-row items-center justify-center p-6 py-[150px]">
 
-        <div class="bg-white rounded px-8 pt-6 pb-8 mb-4 md:w-1/2">
+        <div class="bg-white rounded-sm px-8 pt-6 pb-8 mb-4 md:w-1/2">
             <h2 class="text-4xl font-bold mb-4 text-[#94c4c6]">Contact Us</h2>
             <div class="mb-4">
                 <label class="block text-gray-700 text-sm font-bold mb-2" for="name">
                     Name
                 </label>
                 <input
-                    class="shadow rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:border-[#94c4c6]"
+                    class="shadow-sm rounded-sm w-full py-2 px-3 text-gray-700 leading-tight focus:outline-hidden focus:border-[#94c4c6]"
                     id="name" type="text" placeholder="Your Name" />
             </div>
             <div class="mb-4">
@@ -123,19 +123,19 @@
                     Email
                 </label>
                 <input
-                    class="shadow rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none focus:border-[#94c4c6]"
+                    class="shadow-sm rounded-sm w-full py-2 px-3 text-gray-700 leading-tight focus:outline-hidden focus:border-[#94c4c6]"
                     id="email" type="email" placeholder="Your Email" />
             </div>
             <div class="mb-4">
                 <label class="block text-gray-700 text-sm font-bold mb-2" for="message">
                     Message
                 </label>
-                <textarea class="shadow rounded w-full py-2 px-3 text-gray-700 leading-tight focus:outline-none " id="message"
+                <textarea class="shadow-sm rounded-sm w-full py-2 px-3 text-gray-700 leading-tight focus:outline-hidden " id="message"
                     placeholder="Your Message" rows="6"></textarea>
             </div>
             <div class="flex items-center justify-between">
                 <button
-                    class="bg-[#94c4c6] hover:bg-[#71b6b8] transition duration-300 text-white font-bold py-2 px-8 rounded focus:outline-none focus:shadow-outline"
+                    class="bg-[#94c4c6] hover:bg-[#71b6b8] transition duration-300 text-white font-bold py-2 px-8 rounded-sm focus:outline-hidden focus:shadow-outline"
                     type="submit">
                     Send
                 </button>
