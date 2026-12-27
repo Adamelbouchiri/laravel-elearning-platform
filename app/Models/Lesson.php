@@ -30,6 +30,12 @@ class Lesson extends Model
         return $this->belongsToMany(User::class, 'user_lessons');
     }
 
+    /** Where the file is on the private disk. */
+    public function filePath(): string
+    {
+        return 'lessons/'.$this->content;
+    }
+
     /** The lesson just before this one in the course, or null for the first. */
     public function previous(): ?Lesson
     {

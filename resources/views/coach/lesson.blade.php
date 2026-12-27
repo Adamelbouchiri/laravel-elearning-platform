@@ -26,10 +26,8 @@
                     <div class="">
                         <h2 class="text-xl font-semibold text-gray-800 mb-2">Video Content</h2>
                         <div class="aspect-video">
-                            <iframe class="w-full h-full rounded-lg"
-                                src="{{ asset('lessons-files/' . $lesson->content) }}" frameborder="0"
-                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                                allowfullscreen></iframe>
+                            <video class="w-full h-full rounded-lg" controls preload="metadata"
+                                src="{{ route('lesson.file', $lesson) }}"></video>
                         </div>
                     </div>
                 @endif
@@ -38,7 +36,7 @@
                 @if ($extension == 'jpg' || $extension == 'png' || $extension == 'peg')
                     <div>
                         <h2 class="text-xl font-semibold text-gray-800 mb-2">Image Content</h2>
-                        <img src="{{ asset('lessons-files/' . $lesson->content) }}" alt="Web Development Concept"
+                        <img src="{{ route('lesson.file', $lesson) }}" alt="Web Development Concept"
                             class="w-[500px] mx-auto h-auto rounded-lg">
                     </div>
                 @endif
@@ -47,7 +45,7 @@
                 @if ($extension == 'pdf')
                     <div class="flex justify-center items-center py-6 flex-col">
                         <h2 class="text-xl font-semibold text-gray-800 mb-2">PDF Content</h2>
-                        <embed src="{{ asset('lessons-files/' . $lesson->content) }}" width="100%" height="500px"
+                        <embed src="{{ route('lesson.file', $lesson) }}" width="100%" height="500px"
                             type="application/pdf">
                     </div>
                 @endif

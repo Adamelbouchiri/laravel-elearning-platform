@@ -4,6 +4,7 @@ use App\Http\Controllers\AdminController;
 use App\Http\Controllers\ClasseController;
 use App\Http\Controllers\CourseController;
 use App\Http\Controllers\LessonController;
+use App\Http\Controllers\LessonFileController;
 use App\Http\Controllers\MasterClassController;
 use App\Http\Controllers\PaymentController;
 use App\Http\Controllers\ProfileController;
@@ -31,6 +32,10 @@ Route::middleware(['auth', 'approved'])->group(function () {
     Route::post('/Master-Classes/store', [MasterClassController::class, 'store'])->name('masterClasses.store');
     Route::get('/Master-Classes', [MasterClassController::class, 'index'])->name('masterClasses');
 });
+
+Route::get('/lesson-files/{lesson}', LessonFileController::class)
+    ->middleware(['auth', 'approved'])
+    ->name('lesson.file');
 
 Route::middleware(['auth', 'approved', 'admin'])->group(function () {
     Route::get('/users', [AdminController::class, 'index'])->name('admin.users');

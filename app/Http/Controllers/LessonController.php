@@ -4,7 +4,6 @@ namespace App\Http\Controllers;
 
 use App\Models\Course;
 use App\Models\Lesson;
-use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Gate;
@@ -49,24 +48,20 @@ class LessonController extends Controller
             'name' => 'required',
             'description' => 'required',
             'course_id' => 'required',
-            'content' => 'required|file|mimes:pdf,jpg,jpeg,png,mp4,avi,mov',
+            'content' => ['required', 'file', 'mimes:pdf,jpg,jpeg,png,mp4,avi,mov', 'max:'.config('lessons.max_upload_kb')],
         ]);
 
         Gate::authorize('manage', Course::findOrFail($request->course_id));
 
-
-        $file = file_get_contents($request->content);
-
-        $fileName = hash("sha256", $file . Carbon::now()) . "." . $request->content->getClientOriginalExtension();
-
-
-        $request->content->move(public_path("lessons-files"), $fileName);
+        // store() picks a random name and takes the extension from the content
+        // of the file, not from the name the browser sent.
+        $path = $request->file('content')->store('lessons', 'local');
 
         Lesson::create([
             'name' => $request->name,
             'description' => $request->description,
             'course_id' => $request->course_id,
-            'content' => $fileName
+            'content' => basename($path),
         ]);
 
         return back()->with('success', 'Lesson created successfully');
