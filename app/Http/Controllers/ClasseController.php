@@ -4,10 +4,12 @@ namespace App\Http\Controllers;
 
 use App\Models\Classe;
 use App\Models\User;
+use App\Services\EnrollmentService;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Gate;
+use Illuminate\Validation\Rule;
 
 class ClasseController extends Controller
 {
@@ -60,37 +62,17 @@ class ClasseController extends Controller
         return back()->with('success', 'Classe created successfully');
     }
 
-    public function assignUsers(Request $request)
+    public function assignUsers(Request $request, EnrollmentService $enrollment)
     {
-        request()->validate([
-            'user_id' => 'required',
-            'class_id' => 'required',
+        $request->validate([
+            'class_id' => 'required|exists:classes,id',
+            'user_id' => ['required', Rule::exists('users', 'id')->where('role', 'user')->where('isApproved', true)],
         ]);
 
         $class = Classe::findOrFail($request->class_id);
         Gate::authorize('manage', $class);
 
-        $user = User::where('id', $request->user_id)->first();
-
-        if ($class->seats === 0) {
-            return back()->with('error', 'No seats available for this class');
-        }
-        
-        if ($class->users()->where('user_id', $user->id)->exists()) {
-            return back()->with('error', 'User already assigned to this class');
-        } 
-        
-        $class->seats -= 1;
-        $class->save();
-        $class->users()->attach($user->id);
-
-        $coursesIds = $class->courses()->pluck('id')->toArray();
-        $user->courses()->attach($coursesIds);
-        
-        foreach($class->courses as $course) {
-            $lessonIds = $course->lessons->pluck('id')->toArray();
-            $user->lessons()->attach($lessonIds);
-        }
+        $enrollment->joinFree(User::findOrFail($request->user_id), $class);
 
         return back()->with('success', 'User assigned successfully');
     }

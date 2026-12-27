@@ -72,7 +72,6 @@
     <form action="{{ route('classe.join') }}" method="post" class="hidden">
         @csrf
         <input id="class_id" type="hidden" name="class_id">
-        <input type="hidden" name="user_id" value="{{ Auth::user()->id }}">
         <button id="submitEvent" type="submit">submit</button>
     </form>
     <a id="pay" href="" class="hidden"></a>
@@ -86,6 +85,7 @@
         </div>
         <img class="up-down w-[500px] rounded-lg" src="{{ asset('storage/images/register.png') }}" alt="landing">
     </div>
+    <div class="max-w-3xl mx-auto px-4">@include('layouts.flash')</div>
     <h1 class="text-4xl font-semibold text-center text-[#94c4c6] py-4 tracking-wider">Available Classes</h1>
     <div id="classes" class="fade-in flex justify-center items-center">
         <div id="calendar"

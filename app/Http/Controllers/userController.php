@@ -7,6 +7,7 @@ use App\Models\Course;
 use App\Models\Lesson;
 use App\Models\User;
 use App\Models\userClasses;
+use App\Services\EnrollmentService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Gate;
@@ -52,44 +53,14 @@ class userController extends Controller
         ]);
     }
 
-    public function joinClass(Request $request)
+    public function joinClass(Request $request, EnrollmentService $enrollment)
     {
-        request()->validate([
-            'user_id' => 'required',
-            'class_id' => 'required',
-        ]);
+        $request->validate(['class_id' => 'required|exists:classes,id']);
 
-        $class = Classe::where('id', $request->class_id)->first();
-        $user = User::where('id', $request->user_id)->first();
+        $class = Classe::findOrFail($request->class_id);
+        $enrollment->joinFree($request->user(), $class);
 
-        if ($class->seats === 0) {
-            return back()->with('error', 'No seats available for this class');
-        }
-
-        if ($class->users()->where('user_id', $user->id)->exists()) {
-            return back()->with('error', "You're already assigned to this class");
-        }
-
-        $class->seats -= 1;
-        $class->save();
-        $class->users()->attach($user->id);
-
-        $coursesIds = $class->courses()->pluck('id')->toArray();
-        $user->courses()->attach($coursesIds);
-
-        foreach ($class->courses as $course) {
-            $lessonIds = $course->lessons->pluck('id')->toArray();
-            $user->lessons()->attach($lessonIds);
-        }
-
-        $userClass = userClasses::where('user_id', $user->id)->where('classe_id', $class->id)->first();
-
-        if ($userClass && $class->isPremium == true) {
-            $userClass->isPaid = true;
-            $userClass->save();
-        }
-
-        return redirect()->route('classesCalendar.show');
+        return redirect()->route('myClass.show', $class)->with('success', 'You joined this class.');
     }
 
     public function show(Classe $class)
