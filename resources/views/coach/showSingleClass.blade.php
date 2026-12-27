@@ -71,8 +71,8 @@
                             <h4 class="text-md tracking-wider text-gray-400">{{ $user->email }}</h4>
                             <form action="{{ route('class.assign') }}" method="POST">
                                 @csrf
-                                <input type="hidden" name="class_id" value="{{ $class->id }}" name="">
-                                <input type="hidden" name="user_id" value="{{ $user->id }}" name="">
+                                <input type="hidden" name="class_id" value="{{ $class->id }}">
+                                <input type="hidden" name="user_id" value="{{ $user->id }}">
                                 <button
                                     class="px-6 py-2 bg-yellow-400 text-white font-semibold rounded-lg 
                                 shadow-md hover:bg-yellow-500 hover:shadow-lg focus:outline-hidden focus:ring-2
@@ -81,6 +81,7 @@
                             </form>
                         </div>
                     @endforeach
+                    <div class="mt-4">{{ $users->links() }}</div>
                 </div>
             @endcan
         </div>

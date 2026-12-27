@@ -2,10 +2,15 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 
 class Lesson extends Model
 {
+    use HasFactory;
+
     protected $fillable = [
         'name',
         'description',
@@ -22,12 +27,12 @@ class Lesson extends Model
         });
     }
 
-    public function course()
+    public function course(): BelongsTo
     {
         return $this->belongsTo(Course::class);
     }
 
-    public function users()
+    public function users(): BelongsToMany
     {
         return $this->belongsToMany(User::class, 'user_lessons');
     }
@@ -38,15 +43,9 @@ class Lesson extends Model
         return 'lessons/'.$this->content;
     }
 
-    /** The lesson just before this one in the course, or null for the first. */
-    public function previous(): ?Lesson
+    /** The file type, for example "mp4" or "pdf". */
+    public function extension(): string
     {
-        return static::where('course_id', $this->course_id)
-            ->where(fn ($query) => $query
-                ->where('position', '<', $this->position)
-                ->orWhere(fn ($same) => $same->where('position', $this->position)->where('id', '<', $this->id)))
-            ->orderByDesc('position')
-            ->orderByDesc('id')
-            ->first();
+        return strtolower(pathinfo($this->content, PATHINFO_EXTENSION));
     }
 }

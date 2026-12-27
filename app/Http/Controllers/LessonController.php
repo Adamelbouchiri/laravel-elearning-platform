@@ -2,65 +2,39 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Course;
+use App\Http\Requests\CompleteLessonRequest;
+use App\Http\Requests\StoreLessonRequest;
 use App\Models\Lesson;
-use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Auth;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\Gate;
+use Illuminate\View\View;
 
 class LessonController extends Controller
 {
-    public function nextLesson(Request $request)
+    public function store(StoreLessonRequest $request): RedirectResponse
     {
-        request()->validate([
-            'lesson_id' => 'required|integer',
-        ]);
-
-        $lesson = Lesson::findOrFail($request->lesson_id);
-        Gate::authorize('view', $lesson);
-
-        Auth::user()->lessons()->syncWithoutDetaching([$lesson->id => ['isDone' => true]]);
-
-        return back()->with('success', 'Lesson Completed Successfully');
-    }
-
-    /**
-     * Store a newly created resource in storage.
-     */
-    public function store(Request $request)
-    {
-        request()->validate([
-            'name' => 'required',
-            'description' => 'required',
-            'course_id' => 'required',
-            'content' => ['required', 'file', 'mimes:pdf,jpg,jpeg,png,mp4,avi,mov', 'max:'.config('lessons.max_upload_kb')],
-        ]);
-
-        Gate::authorize('manage', Course::findOrFail($request->course_id));
-
         // store() picks a random name and takes the extension from the content
         // of the file, not from the name the browser sent.
         $path = $request->file('content')->store('lessons', 'local');
 
-        Lesson::create([
-            'name' => $request->name,
-            'description' => $request->description,
-            'course_id' => $request->course_id,
-            'content' => basename($path),
-        ]);
+        Lesson::create([...$request->validated(), 'content' => basename($path)]);
 
         return back()->with('success', 'Lesson created successfully');
     }
 
-    /**
-     * Display the specified resource.
-     */
-    public function show(Lesson $lesson)
+    public function show(Lesson $lesson): View
     {
         Gate::authorize('manage', $lesson);
 
-        $extension = substr($lesson->content, -3);
+        return view('coach.lesson', ['lesson' => $lesson, 'extension' => $lesson->extension()]);
+    }
 
-        return view('coach.lesson', compact('lesson', 'extension'));
+    public function complete(CompleteLessonRequest $request): RedirectResponse
+    {
+        $request->user()->lessons()->syncWithoutDetaching([
+            $request->validated('lesson_id') => ['isDone' => true],
+        ]);
+
+        return back()->with('success', 'Lesson completed successfully');
     }
 }

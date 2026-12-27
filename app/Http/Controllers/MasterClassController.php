@@ -2,61 +2,41 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\StoreMasterClassRequest;
 use App\Models\MasterClass;
-use Carbon\Carbon;
-use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\Gate;
+use Illuminate\Http\JsonResponse;
+use Illuminate\Http\RedirectResponse;
+use Illuminate\View\View;
 
 class MasterClassController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     */
-    public function index()
+    public function index(): View
     {
         return view('masterClasses');
     }
 
-    /**
-     * Show the form for creating a new resource.
-     */
-    public function create()
+    /** The master classes in the format the calendar expects. */
+    public function events(): JsonResponse
     {
-        $MasterClasses = MasterClass::all();
-
-        $MasterClasses = $MasterClasses->map(function ($e) {
-            return [
-                'start' => $e->start,
-                'end' => $e->end,
-                'color' => '#94c4c6',
-                'name' => $e->name,
-            ];
-        });
-
         return response()->json([
-            'MasterClasses' => $MasterClasses,
+            'MasterClasses' => MasterClass::orderBy('start')->get()->map(fn (MasterClass $masterClass) => [
+                // Without a time zone, so everyone sees the hour that was typed in.
+                'start' => $masterClass->start->format('Y-m-d\TH:i:s'),
+                'end' => $masterClass->end->format('Y-m-d\TH:i:s'),
+                'color' => '#94c4c6',
+                'name' => $masterClass->name,
+            ]),
         ]);
     }
 
-    /**
-     * Store a newly created resource in storage.
-     */
-    public function store(Request $request)
+    public function store(StoreMasterClassRequest $request): RedirectResponse
     {
-        Gate::authorize('create', MasterClass::class);
-
-        $request->validate([
-            'start' => 'required|date|after_or_equal:today',
-            'end' => 'required|date|after:start',
-        ]);
-
         MasterClass::create([
-            'name' => Auth::user()->name,
-            'start' => Carbon::parse($request->start)->format('Y-m-d\TH:i:s'),
-            'end' => Carbon::parse($request->end)->format('Y-m-d\TH:i:s'),
+            'name' => $request->user()->name,
+            'start' => $request->date('start'),
+            'end' => $request->date('end'),
         ]);
 
-        return back();
+        return back()->with('success', 'Master class added');
     }
 }

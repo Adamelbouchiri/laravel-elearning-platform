@@ -5,6 +5,8 @@ namespace App\Models;
 use App\Enums\UserRole;
 use Database\Factories\UserFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 
@@ -58,17 +60,17 @@ class User extends Authenticatable
     }
 
     /** The classes this user teaches. */
-    public function taughtClasses()
+    public function taughtClasses(): HasMany
     {
         return $this->hasMany(Classe::class, 'coach_id');
     }
 
-    public function classes()
+    public function classes(): BelongsToMany
     {
         return $this->belongsToMany(Classe::class, 'user_classes');
     }
 
-    public function courses()
+    public function courses(): BelongsToMany
     {
         return $this->belongsToMany(Course::class, 'user_courses')->withPivot('completed');
     }
@@ -83,6 +85,24 @@ class User extends Authenticatable
             ->all();
     }
 
+    /** Lessons open in order: the first one, and every lesson after a finished one. */
+    public function openLessonIds(Course $course): array
+    {
+        $finishedIds = $this->finishedLessonIds($course);
+        $openIds = [];
+        $previousFinished = true;
+
+        foreach ($course->lessons as $lesson) {
+            if ($previousFinished) {
+                $openIds[] = $lesson->id;
+            }
+
+            $previousFinished = in_array($lesson->id, $finishedIds, true);
+        }
+
+        return $openIds;
+    }
+
     /** True when the course has lessons and the user finished all of them. */
     public function hasFinishedLessonsOf(Course $course): bool
     {
@@ -91,7 +111,7 @@ class User extends Authenticatable
         return $lessonIds !== [] && array_diff($lessonIds, $this->finishedLessonIds($course)) === [];
     }
 
-    public function lessons()
+    public function lessons(): BelongsToMany
     {
         return $this->belongsToMany(Lesson::class, 'user_lessons')->withPivot('isDone');
     }

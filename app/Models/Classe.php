@@ -2,10 +2,17 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
+/** "Class" is a reserved word in PHP, that is why this model is called Classe. */
 class Classe extends Model
 {
+    use HasFactory;
+
     protected $fillable = [
         'name',
         'seats',
@@ -23,20 +30,22 @@ class Classe extends Model
             'seats' => 'integer',
             'isPremium' => 'boolean',
             'price' => 'integer',
+            'start' => 'datetime',
+            'end' => 'datetime',
         ];
     }
 
-    public function coach()
+    public function coach(): BelongsTo
     {
         return $this->belongsTo(User::class);
     }
 
-    public function users()
+    public function users(): BelongsToMany
     {
         return $this->belongsToMany(User::class, 'user_classes');
     }
 
-    public function courses()
+    public function courses(): HasMany
     {
         return $this->hasMany(Course::class);
     }

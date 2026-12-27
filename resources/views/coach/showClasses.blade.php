@@ -51,6 +51,7 @@
                 </div>
             @endforeach
         </div>
+        <div class="mt-6">{{ $classes->links() }}</div>
     </div>
     @include('layouts.scrollToTop')
 </body>

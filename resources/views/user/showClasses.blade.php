@@ -16,7 +16,7 @@
     @include('layouts.navigation')
     <div class="p-6">
         <h1 class="text-3xl font-bold text-center text-[#37abaf] mb-6">Classes</h1>
-        @if (Auth::user()->classes->isEmpty())
+        @if ($classes->isEmpty())
             <div class="bg-gray-100 flex items-center justify-center">
                 <div class="bg-white shadow-xl rounded-lg p-8 text-center max-w-md">
                     <div class="text-[#94c4c6] mb-4">
@@ -70,6 +70,7 @@
                 </div>
             @endforeach
         </div>
+        <div class="mt-6">{{ $classes->links() }}</div>
     </div>
     @include('layouts.scrollToTop')
 </body>

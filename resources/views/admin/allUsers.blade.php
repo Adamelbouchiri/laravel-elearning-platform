@@ -56,7 +56,7 @@
         <!-- User Row Example -->
         @foreach ($users as $user)
         <tr class="odd:bg-gray-100">
-            <td class="py-2 px-4 border border-gray-300">{{ $user->id - 1 }}</td>
+            <td class="py-2 px-4 border border-gray-300">{{ $users->firstItem() + $loop->index }}</td>
             <td class="py-2 px-4 border border-gray-300">{{ $user->name }}</td>
             <td class="py-2 px-4 border border-gray-300">{{ $user->email }}</td>
             <td class="py-2 px-4 border border-gray-300">{{ $user->created_at->format('d-m-Y') }}</td>
@@ -71,6 +71,7 @@
         </tbody>
     </table>
     </div>
+    <div class="mt-6">{{ $users->links() }}</div>
 </div>
 </body>
 </html>

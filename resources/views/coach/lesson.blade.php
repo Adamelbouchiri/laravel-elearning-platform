@@ -33,7 +33,7 @@
                 @endif
 
                 <!-- Image Content -->
-                @if ($extension == 'jpg' || $extension == 'png' || $extension == 'peg')
+                @if (in_array($extension, ['jpg', 'jpeg', 'png']))
                     <div>
                         <h2 class="text-xl font-semibold text-gray-800 mb-2">Image Content</h2>
                         <img src="{{ route('lesson.file', $lesson) }}" alt="Web Development Concept"

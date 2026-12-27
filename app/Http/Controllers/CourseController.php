@@ -2,85 +2,50 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Classe;
+use App\Http\Requests\AnswerProjectRequest;
+use App\Http\Requests\StoreCourseRequest;
+use App\Http\Requests\StoreFinalProjectRequest;
 use App\Models\Course;
 use App\Models\FinalProject;
-use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Auth;
+use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\Gate;
+use Illuminate\View\View;
 
 class CourseController extends Controller
 {
-    /**
-     * Store a newly created resource in storage.
-     */
-    public function store(Request $request)
+    public function store(StoreCourseRequest $request): RedirectResponse
     {
-        request()->validate([
-            'name' => 'required',
-            'classe_id' => 'required',
-        ]);
-
-        Gate::authorize('manage', Classe::findOrFail($request->classe_id));
-
-        Course::create([
-            'name' => $request->name,
-            'classe_id' => $request->classe_id,
-        ]);
+        Course::create($request->validated());
 
         return back()->with('success', 'Course added to this class successfully');
     }
 
-    public function projectStore(Request $request)
-    {
-
-        request()->validate([
-            'question' => 'required',
-            'answer' => 'required',
-            'course_id' => 'required',
-        ]);
-
-        Gate::authorize('manage', Course::findOrFail($request->course_id));
-
-        FinalProject::create([
-            'question' => $request->question,
-            'answer' => $request->answer,
-            'course_id' => $request->course_id,
-        ]);
-
-        return back()->with('success', 'Project added to this course successfully');
-    }
-
-    public function checkAnswers(Request $request)
-    {
-        request()->validate([
-            'answer' => 'required',
-            'course_id' => 'required',
-        ]);
-
-        $course = Course::findOrFail($request->course_id);
-        Gate::authorize('view', $course);
-        abort_unless(Auth::user()->hasFinishedLessonsOf($course), 403, 'Finish all lessons first.');
-
-        // The project always comes from the course, never from the form.
-        $project = $course->project ?? abort(404);
-
-        if ($project->answer === $request->answer) {
-            Auth::user()->courses()->syncWithoutDetaching([$course->id => ['completed' => true]]);
-
-            return back()->with('success', 'Correct answer, You Completed The Course');
-        } else {
-            return back()->with('error', 'Incorrect answer, Try again');
-        }
-    }
-
-    /**
-     * Display the specified resource.
-     */
-    public function show(Course $course)
+    public function show(Course $course): View
     {
         Gate::authorize('manage', $course);
 
         return view('coach.course', compact('course'));
+    }
+
+    public function storeProject(StoreFinalProjectRequest $request): RedirectResponse
+    {
+        FinalProject::create($request->validated());
+
+        return back()->with('success', 'Project added to this course successfully');
+    }
+
+    public function answerProject(AnswerProjectRequest $request): RedirectResponse
+    {
+        // The project always comes from the course, never from the form.
+        $course = Course::findOrFail($request->validated('course_id'));
+        $project = $course->project ?? abort(404);
+
+        if ($project->answer !== $request->validated('answer')) {
+            return back()->with('error', 'Incorrect answer, try again');
+        }
+
+        $request->user()->courses()->syncWithoutDetaching([$course->id => ['completed' => true]]);
+
+        return back()->with('success', 'Correct answer, you completed the course');
     }
 }

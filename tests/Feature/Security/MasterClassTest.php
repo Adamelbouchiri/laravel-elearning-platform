@@ -25,7 +25,7 @@ test('students cannot create a master class', function () {
 test('coaches and admins can create a master class', function (string $role) {
     $this->actingAs(makeUser($role))->post(route('masterClasses.store'), masterClassTimes())->assertSessionHasNoErrors();
 
-    expect(MasterClass::sole()->start)->toEndWith('T10:00:00');
+    expect(MasterClass::sole()->start->format('Y-m-d\TH:i:s'))->toBe(masterClassTimes()['start'].':00');
 })->with(['coach', 'admin']);
 
 test('master class dates are checked', function (array $times, string $field) {

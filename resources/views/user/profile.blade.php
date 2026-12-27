@@ -33,7 +33,6 @@
             <h2 class="text-xl font-semibold text-gray-800 mb-4">Completed Courses</h2>
             <ul class="space-y-4">
                 @foreach ($courses as $course)
-                    @if ($course->pivot->completed == true)
                         <li class="bg-gray-100 p-4 rounded-lg shadow-xs flex justify-between items-center">
                             <div>
                                 <h3 class="text-lg font-semibold text-gray-700">{{ $course->name }}</h3>
@@ -42,7 +41,6 @@
                             <span
                                 class="bg-green-500 text-white text-xs font-bold px-3 py-1 rounded-full">Completed <i class="fa-solid fa-check"></i></span>
                         </li>
-                    @endif
                 @endforeach
             </ul>
         </div>
