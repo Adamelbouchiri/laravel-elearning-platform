@@ -16,7 +16,7 @@
     @include('layouts.navigation')
     <div class="flex justify-end p-4 relative">
         <div class="bg-[#59c5c9] rounded-md p-6 flex w-[400px] flex-col fixed left-[80px] top-[80px]">
-            <a href="{{ route('classe.show',$course->classe->id) }}" class="text-white text-md font-bold">Return to class</a>
+            <a href="{{ route('myClass.show', $course->classe_id) }}" class="text-white text-md font-bold">Return to class</a>
             <div class=" text-white  me-10">
                 <h1 class="text-3xl font-bold">{{ $course->name }}</h1>
                 <p class="text-lg mt-2 font-bold">Course ID: {{ $course->id }}</p>
@@ -31,14 +31,14 @@
                                 class="fa-solid fa-heart-crack"></i></span> </h1>
                 @endif
                 <div id="lessons" class="space-y-4">
-                    @foreach ($lessons as $lesson)
+                    @foreach ($course->lessons as $lesson)
                         <div
-                            class="bg-gray-100 p-4 rounded-md shadow-sm {{ $firstLesson || $lesson->pivot->current ? '' : 'opacity-50' }}">
+                            class="bg-gray-100 p-4 rounded-md shadow-sm {{ in_array($lesson->id, $openIds) ? '' : 'opacity-50' }}">
                             <h3 class="text-lg font-medium">{{ $lesson->name }}</h3>
                             <p class="text-gray-600 mt-1">{{ $lesson->description }}.</p>
 
 
-                            @if ($lesson->id == $firstLesson || $lesson->pivot->current)
+                            @if (in_array($lesson->id, $openIds))
                                 <a href="{{ route('myLesson.show', $lesson->id) }}"
                                     class="transition duration-200 bg-[#94c4c6] mt-4 block w-fit hover:bg-[#59b4b7] text-white font-bold py-2 px-4 rounded-sm">Show</a>
                             @endif
@@ -46,16 +46,15 @@
                         </div>
                     @endforeach
 
-                    @if ($isTrue)
-                        <div class="bg-[#59c5c9] rounded-md p-4 {{ $isTrue ? '' : 'hidden' }}">
+                    @if ($showProject)
+                        <div class="bg-[#59c5c9] rounded-md p-4">
                             <h1 class="text-white text-2xl tracking-wider font-bold text-center ">Final Project</h1>
                             <form action="{{ route('course.checkProject') }}" method="POST" class="w-full">
                                 @csrf
 
                                 <div class="p-2 text-white">
-                                    <h1 class="text-xl mb-2">- Question Number : {{ $course->project->id }}</h1>
+                                    <h1 class="text-xl mb-2">- Question</h1>
                                     <h1 class="text-2xl mb-4 font-semibold">{{ $course->project->question }}?</h1>
-                                    <input type="hidden" name="project_id" value="{{ $course->project->id }}">
                                     <input type="hidden" name="course_id" value="{{ $course->id }}">
                                     <input type="text" name="answer"
                                         class="w-full px-4 py-2 text-zinc-700 font-semibold rounded-sm"

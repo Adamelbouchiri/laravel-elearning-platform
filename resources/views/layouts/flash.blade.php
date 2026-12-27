@@ -1,3 +1,11 @@
+@if ($errors->any())
+    <ul class="z-10 mb-8 w-full bg-red-100 text-red-800 p-4 rounded-lg" role="alert">
+        @foreach ($errors->all() as $message)
+            <li>{{ $message }}</li>
+        @endforeach
+    </ul>
+@endif
+
 @if (session('success'))
     <div class="z-10 mb-8 w-full bg-green-100 text-green-800 p-4 rounded-lg shadow-md border-l-4 border-green-500">
         <div class="flex items-center">

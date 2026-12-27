@@ -70,6 +70,24 @@ class User extends Authenticatable
         return $this->belongsToMany(Course::class, 'user_courses')->withPivot('completed');
     }
 
+    /** The ids of the lessons of this course that the user has finished. */
+    public function finishedLessonIds(Course $course): array
+    {
+        return $this->lessons()
+            ->where('course_id', $course->id)
+            ->wherePivot('isDone', true)
+            ->pluck('lessons.id')
+            ->all();
+    }
+
+    /** True when the course has lessons and the user finished all of them. */
+    public function hasFinishedLessonsOf(Course $course): bool
+    {
+        $lessonIds = $course->lessons->modelKeys();
+
+        return $lessonIds !== [] && array_diff($lessonIds, $this->finishedLessonIds($course)) === [];
+    }
+
     public function lessons() {
         return $this->belongsToMany(Lesson::class, 'user_lessons')->withPivot('isDone')->withPivot('current');
     }

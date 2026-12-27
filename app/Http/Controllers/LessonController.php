@@ -4,7 +4,6 @@ namespace App\Http\Controllers;
 
 use App\Models\Course;
 use App\Models\Lesson;
-use App\Models\userLessons;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -34,18 +33,10 @@ class LessonController extends Controller
             'lesson_id' => 'required|integer',
         ]);
 
-        $lesson = userLessons::where('user_id', Auth::user()->id)->where('lesson_id', $request->lesson_id)->first();
-        $lessonTwo = userLessons::where('user_id', Auth::user()->id)->where('lesson_id', $request->lesson_id + 1)->first();
+        $lesson = Lesson::findOrFail($request->lesson_id);
+        Gate::authorize('view', $lesson);
 
-        if ($lesson == true) {
-            $lesson->isDone = true;
-            $lesson->save();
-            if ($lessonTwo == true) {
-                $lessonTwo->current = true;
-                $lessonTwo->save();
-            }
-        }
-
+        Auth::user()->lessons()->syncWithoutDetaching([$lesson->id => ['isDone' => true]]);
         return back()->with('success', 'Lesson Completed Successfully');
     }
 

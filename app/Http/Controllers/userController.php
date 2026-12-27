@@ -7,9 +7,9 @@ use App\Models\Course;
 use App\Models\Lesson;
 use App\Models\User;
 use App\Models\userClasses;
-use App\Models\userLessons;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Gate;
 use Stripe\Checkout\Session;
 use Stripe\Stripe;
 
@@ -94,31 +94,36 @@ class userController extends Controller
 
     public function show(Classe $class)
     {
+        Gate::authorize('view', $class);
+
         return view('user.userSingleClass', compact('class'));
     }
 
     public function courseShow(Course $course)
     {
-        $isTrue = false;
+        Gate::authorize('view', $course);
 
-        $user = User::where('id', Auth::user()->id)->first();
+        $finishedIds = Auth::user()->finishedLessonIds($course);
 
-        $lessons = $user->lessons()->where('course_id', $course->id)->get();
-
-        $firstLesson = $lessons[0]->id;
-        $lastLesson = $lessons[count($lessons) - 1]->id;
-
-        $lesson = userLessons::where('user_id', Auth::user()->id)->where('lesson_id', $lastLesson)->first();
-
-        if ($lesson == true) {
-            $isTrue = $lesson->isDone;
+        // A lesson is open when it is the first one or the one before is finished.
+        $openIds = [];
+        $previousFinished = true;
+        foreach ($course->lessons as $lesson) {
+            if ($previousFinished) {
+                $openIds[] = $lesson->id;
+            }
+            $previousFinished = in_array($lesson->id, $finishedIds, true);
         }
 
-        return view('user.userCourse', compact('course', 'isTrue', 'lessons', 'firstLesson'));
+        $showProject = $course->project !== null && Auth::user()->hasFinishedLessonsOf($course);
+
+        return view('user.userCourse', compact('course', 'openIds', 'showProject'));
     }
 
     public function lessonShow(Lesson $lesson)
     {
+        Gate::authorize('view', $lesson);
+
         $extension = substr($lesson->content, -3);
         return view('user.userLesson', compact('lesson', 'extension'));
     }

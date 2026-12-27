@@ -5,7 +5,6 @@ namespace App\Http\Controllers;
 use App\Models\Classe;
 use App\Models\Course;
 use App\Models\FinalProject;
-use App\Models\userCourses;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Gate;
@@ -73,15 +72,17 @@ class CourseController extends Controller
         request()->validate([
             'answer' => 'required',
             'course_id' => 'required',
-            'project_id' => 'required',
         ]);
 
-        $project = FinalProject::where('id', $request->project_id)->first();
-        $userCourse = userCourses::where('user_id', Auth::user()->id)->where('course_id', $request->course_id)->first();
+        $course = Course::findOrFail($request->course_id);
+        Gate::authorize('view', $course);
+        abort_unless(Auth::user()->hasFinishedLessonsOf($course), 403, 'Finish all lessons first.');
+
+        // The project always comes from the course, never from the form.
+        $project = $course->project ?? abort(404);
 
         if ($project->answer === $request->answer) {
-            $userCourse->completed = true;
-            $userCourse->save();
+            Auth::user()->courses()->syncWithoutDetaching([$course->id => ['completed' => true]]);
             return back()->with('success', 'Correct answer, You Completed The Course');
         } else {
             return back()->with('error', 'Incorrect answer, Try again');

@@ -11,4 +11,9 @@ class CoursePolicy
     {
         return $user->can('manage', $course->classe);
     }
+
+    public function view(User $user, Course $course): bool
+    {
+        return $user->can('view', $course->classe);
+    }
 }
