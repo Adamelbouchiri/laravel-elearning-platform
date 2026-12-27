@@ -22,11 +22,13 @@ class Lesson extends Model
         });
     }
 
-    public function course() {
+    public function course()
+    {
         return $this->belongsTo(Course::class);
     }
 
-    public function users() {
+    public function users()
+    {
         return $this->belongsToMany(User::class, 'user_lessons');
     }
 

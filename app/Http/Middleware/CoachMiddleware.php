@@ -13,16 +13,16 @@ class CoachMiddleware
     /**
      * Handle an incoming request.
      *
-     * @param  \Closure(\Illuminate\Http\Request): (\Symfony\Component\HttpFoundation\Response)  $next
+     * @param  Closure(Request): (Response)  $next
      */
     public function handle(Request $request, Closure $next): Response
     {
-        $user = User::where("id", Auth::user()->id)->first();
+        $user = User::where('id', Auth::user()->id)->first();
 
-        if ($user && $user->hasRole("coach")) {
+        if ($user && $user->hasRole('coach')) {
             return $next($request);
         }
 
-        return redirect("dashboard");
+        return redirect('dashboard');
     }
 }

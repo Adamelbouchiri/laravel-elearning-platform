@@ -21,6 +21,7 @@ class userController extends Controller
     public function showClasses()
     {
         $classes = Auth::user()->classes;
+
         return view('user.showClasses', compact('classes'));
     }
 
@@ -35,18 +36,18 @@ class userController extends Controller
 
         $classes = $classes->map(function ($e) {
             return [
-                "start" => $e->start,
-                "end" => $e->end,
-                "color" => "#94c4c6",
-                "premium" => $e->isPremium,
-                "id" => $e->id,
-                "title" => $e->name,
-                "seats" => $e->seats,
+                'start' => $e->start,
+                'end' => $e->end,
+                'color' => '#94c4c6',
+                'premium' => $e->isPremium,
+                'id' => $e->id,
+                'title' => $e->name,
+                'seats' => $e->seats,
             ];
         });
 
         return response()->json([
-            "classes" => $classes
+            'classes' => $classes,
         ]);
     }
 
@@ -93,6 +94,7 @@ class userController extends Controller
         Gate::authorize('view', $lesson);
 
         $extension = substr($lesson->content, -3);
+
         return view('user.userLesson', compact('lesson', 'extension'));
     }
 
@@ -100,6 +102,7 @@ class userController extends Controller
     {
         $user = User::where('id', Auth::user()->id)->first();
         $courses = $user->courses;
+
         return view('user.profile', compact('courses'));
     }
 }

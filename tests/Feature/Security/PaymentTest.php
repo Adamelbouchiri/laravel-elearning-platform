@@ -1,6 +1,7 @@
 <?php
 
 use App\Enums\PaymentStatus;
+use App\Models\Classe;
 use App\Models\Payment;
 use Tests\Support\FakeStripe;
 
@@ -233,6 +234,6 @@ test('coaches set the price in the form and it is stored in cents', function () 
     $this->post(route('class.store'), $form)->assertSessionHasErrors('price');
     $this->post(route('class.store'), [...$form, 'price' => '19.99'])->assertSessionHasNoErrors();
 
-    $class = App\Models\Classe::where('name', 'Paid class')->sole();
+    $class = Classe::where('name', 'Paid class')->sole();
     expect($class->price)->toBe(1999)->and($class->currency)->toBe('usd');
 });

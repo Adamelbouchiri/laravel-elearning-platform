@@ -12,7 +12,8 @@ class FinalProject extends Model
         'course_id',
     ];
 
-    public function course() {
+    public function course()
+    {
         return $this->belongsTo(Course::class);
     }
 }

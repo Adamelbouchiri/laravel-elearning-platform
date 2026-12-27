@@ -36,6 +36,7 @@ class LessonController extends Controller
         Gate::authorize('view', $lesson);
 
         Auth::user()->lessons()->syncWithoutDetaching([$lesson->id => ['isDone' => true]]);
+
         return back()->with('success', 'Lesson Completed Successfully');
     }
 
@@ -75,6 +76,7 @@ class LessonController extends Controller
         Gate::authorize('manage', $lesson);
 
         $extension = substr($lesson->content, -3);
+
         return view('coach.lesson', compact('lesson', 'extension'));
     }
 

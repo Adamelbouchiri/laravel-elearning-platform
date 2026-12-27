@@ -3,13 +3,14 @@
 namespace App\Models;
 
 // use Illuminate\Contracts\Auth\MustVerifyEmail;
+use Database\Factories\UserFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 
 class User extends Authenticatable
 {
-    /** @use HasFactory<\Database\Factories\UserFactory> */
+    /** @use HasFactory<UserFactory> */
     use HasFactory, Notifiable;
 
     /**
@@ -53,7 +54,7 @@ class User extends Authenticatable
 
     public function hasRole($role)
     {
-        return $this->role == $role;    
+        return $this->role == $role;
     }
 
     /** The classes this user teaches. */
@@ -62,11 +63,13 @@ class User extends Authenticatable
         return $this->hasMany(Classe::class, 'coach_id');
     }
 
-    public function classes() {
+    public function classes()
+    {
         return $this->belongsToMany(Classe::class, 'user_classes');
     }
 
-    public function courses() {
+    public function courses()
+    {
         return $this->belongsToMany(Course::class, 'user_courses')->withPivot('completed');
     }
 
@@ -88,7 +91,8 @@ class User extends Authenticatable
         return $lessonIds !== [] && array_diff($lessonIds, $this->finishedLessonIds($course)) === [];
     }
 
-    public function lessons() {
+    public function lessons()
+    {
         return $this->belongsToMany(Lesson::class, 'user_lessons')->withPivot('isDone')->withPivot('current');
     }
 }

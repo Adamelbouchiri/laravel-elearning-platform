@@ -16,10 +16,10 @@ return Application::configure(basePath: dirname(__DIR__))
     )
     ->withMiddleware(function (Middleware $middleware) {
         $middleware->alias([
-            "admin" => AdminMiddleware::class,
-            "coach" => CoachMiddleware::class,
-            "user" => UserMiddleware::class,
-            "approved"=> ApprovedMiddleware::class,
+            'admin' => AdminMiddleware::class,
+            'coach' => CoachMiddleware::class,
+            'user' => UserMiddleware::class,
+            'approved' => ApprovedMiddleware::class,
         ]);
 
         // Stripe cannot send our form token. Its signature is checked instead.

@@ -8,21 +8,24 @@ use Illuminate\Support\Facades\Mail;
 
 class AdminController extends Controller
 {
-    public function index() {
+    public function index()
+    {
 
         $notApprovedUsers = User::where('isApproved', false)->get();
 
-        return view('admin.users', compact("notApprovedUsers"));
+        return view('admin.users', compact('notApprovedUsers'));
     }
 
-    public function allUsers() {
+    public function allUsers()
+    {
 
-        $users = User::where('isApproved', true,)->where('id', '!=', 1)->get();
+        $users = User::where('isApproved', true)->where('id', '!=', 1)->get();
 
-        return view('admin.allUsers', compact("users"));
+        return view('admin.allUsers', compact('users'));
     }
 
-    public function approveUser(User $user) {
+    public function approveUser(User $user)
+    {
 
         if ($user->isApproved) {
             return back()->with('error', 'This user is already approved.');
@@ -36,7 +39,8 @@ class AdminController extends Controller
         return back()->with('success', 'User approved. We sent them a link to set a password.');
     }
 
-    public function coachUser(User $user) {
+    public function coachUser(User $user)
+    {
 
         if ($user->role !== 'user') {
             return back()->with('error', 'Only a student can be made a coach.');
@@ -44,7 +48,7 @@ class AdminController extends Controller
 
         $user->role = 'coach';
         $user->save();
-        
+
         return back()->with('success', 'User became a coach Successfully');
     }
 }

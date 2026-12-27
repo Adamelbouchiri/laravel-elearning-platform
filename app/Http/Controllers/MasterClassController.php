@@ -27,15 +27,15 @@ class MasterClassController extends Controller
 
         $MasterClasses = $MasterClasses->map(function ($e) {
             return [
-                "start" => $e->start,
-                "end" => $e->end,
-                "color" => "#94c4c6",
-                "name" => $e->name,
+                'start' => $e->start,
+                'end' => $e->end,
+                'color' => '#94c4c6',
+                'name' => $e->name,
             ];
         });
 
         return response()->json([
-            "MasterClasses" => $MasterClasses
+            'MasterClasses' => $MasterClasses,
         ]);
     }
 
@@ -52,9 +52,9 @@ class MasterClassController extends Controller
         ]);
 
         MasterClass::create([
-            "name" => Auth::user()->name,
-            "start" => Carbon::parse($request->start)->format('Y-m-d\TH:i:s'),
-            "end" => Carbon::parse($request->end)->format('Y-m-d\TH:i:s')
+            'name' => Auth::user()->name,
+            'start' => Carbon::parse($request->start)->format('Y-m-d\TH:i:s'),
+            'end' => Carbon::parse($request->end)->format('Y-m-d\TH:i:s'),
         ]);
 
         return back();

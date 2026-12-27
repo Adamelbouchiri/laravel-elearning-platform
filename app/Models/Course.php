@@ -16,15 +16,18 @@ class Course extends Model
         return $this->belongsTo(Classe::class);
     }
 
-    public function lessons() {
+    public function lessons()
+    {
         return $this->hasMany(Lesson::class)->orderBy('position')->orderBy('id');
     }
 
-    public function project() {
+    public function project()
+    {
         return $this->hasOne(FinalProject::class);
     }
 
-    public function users() {
+    public function users()
+    {
         return $this->belongsToMany(User::class, 'user_courses');
     }
 }

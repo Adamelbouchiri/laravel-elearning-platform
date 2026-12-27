@@ -28,7 +28,6 @@ class ClasseController extends Controller
         return view('coach.showClasses', compact('classes'));
     }
 
-
     /**
      * Show the form for creating a new resource.
      */
@@ -89,7 +88,8 @@ class ClasseController extends Controller
         Gate::authorize('manage', $class);
 
         $users = User::where('role', 'user')->where('isApproved', true)->get();
-        return view('coach.showSingleClass', compact('class', "users"));
+
+        return view('coach.showSingleClass', compact('class', 'users'));
     }
 
     /**

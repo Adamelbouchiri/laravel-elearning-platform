@@ -83,6 +83,7 @@ class CourseController extends Controller
 
         if ($project->answer === $request->answer) {
             Auth::user()->courses()->syncWithoutDetaching([$course->id => ['completed' => true]]);
+
             return back()->with('success', 'Correct answer, You Completed The Course');
         } else {
             return back()->with('error', 'Incorrect answer, Try again');

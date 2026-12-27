@@ -27,7 +27,7 @@ class AppServiceProvider extends ServiceProvider
         });
 
         Blade::directive('endCheckRole', function () {
-            return "<?php endif ; ?>";
+            return '<?php endif ; ?>';
         });
     }
 }

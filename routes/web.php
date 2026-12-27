@@ -18,7 +18,7 @@ Route::get('/', function () {
 
 Route::post('/stripe/webhook', StripeWebhookController::class)->name('stripe.webhook');
 
-Route::get('/waitingPage', [ProfileController::class, 'index'])->name("waiting");
+Route::get('/waitingPage', [ProfileController::class, 'index'])->name('waiting');
 
 Route::get('/dashboard', function () {
     return view('dashboard');
@@ -71,8 +71,7 @@ Route::middleware(['auth', 'approved', 'user'])->group(function () {
     Route::get('/payment/{payment}', [PaymentController::class, 'show'])->name('payment.status');
     Route::get('/payment/{payment}/cancel', [PaymentController::class, 'cancel'])->name('payment.cancel');
     Route::get('/user/profile', [userController::class, 'userProfile'])->name('user.profile');
-    
-});
 
+});
 
 require __DIR__.'/auth.php';

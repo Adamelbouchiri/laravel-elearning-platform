@@ -26,15 +26,18 @@ class Classe extends Model
         ];
     }
 
-    public function coach() {
+    public function coach()
+    {
         return $this->belongsTo(User::class);
     }
 
-    public function users() {
+    public function users()
+    {
         return $this->belongsToMany(User::class, 'user_classes');
     }
 
-    public function courses() {
+    public function courses()
+    {
         return $this->hasMany(Course::class);
     }
 }
