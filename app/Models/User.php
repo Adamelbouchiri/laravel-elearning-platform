@@ -15,14 +15,15 @@ class User extends Authenticatable
     /**
      * The attributes that are mass assignable.
      *
+     * role and isApproved are left out on purpose: only an admin may change
+     * them, and always explicitly.
+     *
      * @var array<int, string>
      */
     protected $fillable = [
         'name',
         'email',
         'password',
-        'role',
-        'isApproved',
         'course_completed',
     ];
 
@@ -46,12 +47,19 @@ class User extends Authenticatable
         return [
             'email_verified_at' => 'datetime',
             'password' => 'hashed',
+            'isApproved' => 'boolean',
         ];
     }
 
     public function hasRole($role)
     {
         return $this->role == $role;    
+    }
+
+    /** The classes this user teaches. */
+    public function taughtClasses()
+    {
+        return $this->hasMany(Classe::class, 'coach_id');
     }
 
     public function classes() {

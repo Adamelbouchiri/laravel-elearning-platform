@@ -51,6 +51,13 @@ class ProfileController extends Controller
 
         $user = $request->user();
 
+        // Deleting the coach would also delete the classes students joined or paid for.
+        if ($user->taughtClasses()->exists()) {
+            return back()->withErrors([
+                'password' => 'You still have classes, so this account cannot be deleted.',
+            ], 'userDeletion');
+        }
+
         Auth::logout();
 
         $user->delete();

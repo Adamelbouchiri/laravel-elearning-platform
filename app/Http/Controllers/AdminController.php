@@ -42,8 +42,8 @@ class AdminController extends Controller
 
     public function coachUser(User $user) {
 
-        if($user->role == 'coach') {
-            return back()->with('error', 'User is already a coach');
+        if ($user->role !== 'user') {
+            return back()->with('error', 'Only a student can be made a coach.');
         }
 
         $user->role = 'coach';
