@@ -59,36 +59,4 @@ class MasterClassController extends Controller
 
         return back();
     }
-
-    /**
-     * Display the specified resource.
-     */
-    public function show(MasterClass $masterClass)
-    {
-        //
-    }
-
-    /**
-     * Show the form for editing the specified resource.
-     */
-    public function edit(MasterClass $masterClass)
-    {
-        //
-    }
-
-    /**
-     * Update the specified resource in storage.
-     */
-    public function update(Request $request, MasterClass $masterClass)
-    {
-        //
-    }
-
-    /**
-     * Remove the specified resource from storage.
-     */
-    public function destroy(MasterClass $masterClass)
-    {
-        //
-    }
 }

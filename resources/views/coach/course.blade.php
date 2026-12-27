@@ -60,7 +60,6 @@
                             <div class="p-2 text-white">
                                 <h1 class="text-xl mb-2">- Question </h1>
                                 <h1 class="text-2xl mb-4 font-semibold">{{ $course->project->question }}?</h1>
-                                <input type="hidden" name="project_id" value="{{ $course->project->id }}">
                                 <input type="text" name="answer"
                                     class="w-full px-4 py-2 text-zinc-700 font-semibold rounded-sm"
                                     placeholder="Enter an answer">
@@ -173,12 +172,7 @@
     @include('layouts.scrollToTop')
 
     <script>
-        document.addEventListener('DOMContentLoaded', function() {
-
-        });
-
-
-        // Modal Logic
+// Modal Logic
         window.openModal = function(modalId) {
             document.getElementById(modalId).style.display = 'block'
             document.getElementsByTagName('body')[0].classList.add('overflow-y-hidden')

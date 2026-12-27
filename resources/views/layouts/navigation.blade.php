@@ -16,7 +16,7 @@
                         {{ __('Home') }}
                     </x-nav-link>
                 </div>
-                @checkRole('admin')
+                @role('admin')
                     <div class="hidden space-x-4 sm:-my-px sm:ms-10 sm:flex">
                         <x-nav-link :href="route('admin.users')" :active="request()->routeIs('admin.users')">
                             {{ __('Users to approve') }}
@@ -27,9 +27,9 @@
                             {{ __('Users') }}
                         </x-nav-link>
                     </div>
-                @endCheckRole
+                @endrole
 
-                @checkRole('coach')
+                @role('coach')
                     <div class="hidden space-x-4 sm:-my-px sm:ms-10 sm:flex">
                         <x-nav-link :href="route('coach.show')" :active="request()->routeIs('coach.show')">
                             {{ __('Create Class') }}
@@ -40,9 +40,9 @@
                             {{ __('Show Classes') }}
                         </x-nav-link>
                     </div>
-                @endCheckRole
+                @endrole
 
-                @checkRole('user')
+                @role('user')
                     <div class="hidden space-x-4 sm:-my-px sm:ms-10 sm:flex">
                         <x-nav-link :href="route('classesCalendar.show')" :active="request()->routeIs('classesCalendar.show')">
                             {{ __('Show Available Classes') }}
@@ -53,7 +53,7 @@
                             {{ __('Show My Classes') }}
                         </x-nav-link>
                     </div>
-                @endCheckRole
+                @endrole
                 <div class="hidden space-x-4 sm:-my-px sm:ms-10 sm:flex">
                     <x-nav-link :href="route('masterClasses')" :active="request()->routeIs('masterClasses')">
                         {{ __('Master Classes') }}
@@ -82,12 +82,12 @@
                     </x-slot>
 
                     <x-slot name="content">
-                        @checkRole('user')
+                        @role('user')
                             <x-dropdown-link :href="route('user.profile')" class="flex justify-between">
                                 {{ __('Profile') }} <span class="text-gray-400 ms-1"><i
                                         class="fa-solid fa-user"></i></span>
                             </x-dropdown-link>
-                        @endCheckRole
+                        @endrole
                         <x-dropdown-link :href="route('profile.edit')" class="flex justify-between">
                             {{ __('Settings') }} <span class="text-gray-400 ms-1"><i
                                     class="fa-solid fa-gear"></i></span>

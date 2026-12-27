@@ -10,22 +10,6 @@ use Illuminate\Support\Facades\Gate;
 
 class LessonController extends Controller
 {
-    /**
-     * Display a listing of the resource.
-     */
-    public function index()
-    {
-        //
-    }
-
-    /**
-     * Show the form for creating a new resource.
-     */
-    public function create()
-    {
-        //
-    }
-
     public function nextLesson(Request $request)
     {
         request()->validate([
@@ -78,29 +62,5 @@ class LessonController extends Controller
         $extension = substr($lesson->content, -3);
 
         return view('coach.lesson', compact('lesson', 'extension'));
-    }
-
-    /**
-     * Show the form for editing the specified resource.
-     */
-    public function edit(Lesson $lesson)
-    {
-        //
-    }
-
-    /**
-     * Update the specified resource in storage.
-     */
-    public function update(Request $request, Lesson $lesson)
-    {
-        //
-    }
-
-    /**
-     * Remove the specified resource from storage.
-     */
-    public function destroy(Lesson $lesson)
-    {
-        //
     }
 }

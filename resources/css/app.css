@@ -52,9 +52,3 @@ html {
     border-radius: 10px;
     border: 3px solid #f0f0f0;
 }
-
-.cl-button {
-    background-color: #91e1cb; /* Green background for all buttons */
-    color: white;             /* White text */
-    border: none;
-}

@@ -11,7 +11,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Gate;
 
-class userController extends Controller
+class UserController extends Controller
 {
     public function index()
     {
@@ -23,11 +23,6 @@ class userController extends Controller
         $classes = Auth::user()->classes;
 
         return view('user.showClasses', compact('classes'));
-    }
-
-    public function showCourses()
-    {
-        return view('user.userCourse');
     }
 
     public function create()

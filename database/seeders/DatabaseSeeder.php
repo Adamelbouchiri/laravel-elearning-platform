@@ -2,8 +2,8 @@
 
 namespace Database\Seeders;
 
+use App\Enums\UserRole;
 use App\Models\User;
-// use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 use RuntimeException;
 
@@ -24,7 +24,7 @@ class DatabaseSeeder extends Seeder
             'name' => $admin['name'],
             'email' => $admin['email'],
             'password' => $admin['password'],
-            'role' => 'admin',
+            'role' => UserRole::Admin,
             'isApproved' => true,
             'email_verified_at' => now(),
         ])->save();

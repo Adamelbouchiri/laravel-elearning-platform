@@ -50,46 +50,8 @@
                     </div>
                 @endif
             </div>
-            @checkRole('user')
-                <form action="{{ route('lesson.complete') }}" method="POST">
-                    @csrf
-                    <input type="hidden" name="lesson_id" value="{{ $lesson->id }}">
-                    <button
-                        class="complete-btn mt-2 transition duration-200 bg-[#94c4c6] hover:bg-[#59b4b7] text-white font-bold py-2 px-4 rounded-sm">Complete</button>
-                </form>
-            @endCheckRole
         </div>
     </div>
-
-    {{-- <script>
-        document.addEventListener('DOMContentLoaded', function() {
-            const downloadButton = document.getElementById('downloadPdf');
-
-            downloadButton.addEventListener('click', function() {
-                // Replace this URL with your actual PDF file URL
-                const pdfUrl = "";
-                const fileName = 'Web_Development_Lesson.pdf';
-
-                fetch(pdfUrl)
-                    .then(response => response.blob())
-                    .then(blob => {
-                        const url = window.URL.createObjectURL(blob);
-                        const a = document.createElement('a');
-                        a.style.display = 'none';
-                        a.href = url;
-                        a.download = fileName;
-                        document.body.appendChild(a);
-                        a.click();
-                        window.URL.revokeObjectURL(url);
-                        document.body.removeChild(a);
-                    })
-                    .catch(error => {
-                        console.error('Error downloading the PDF:', error);
-                        alert('There was an error downloading the PDF. Please try again later.');
-                    });
-            });
-        });
-    </script> --}}
 </body>
 
 </html>

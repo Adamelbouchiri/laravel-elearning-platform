@@ -1,5 +1,6 @@
 <?php
 
+use App\Enums\UserRole;
 use App\Models\Classe;
 use App\Models\User;
 use Database\Seeders\DatabaseSeeder;
@@ -17,7 +18,7 @@ test('role and approval cannot be mass assigned', function () {
         'isApproved' => true,
     ])->fresh();
 
-    expect($user->role)->toBe('user')
+    expect($user->role)->toBe(UserRole::Student)
         ->and((bool) $user->isApproved)->toBeFalse();
 });
 
@@ -48,7 +49,7 @@ test('making a user a coach never demotes an admin', function () {
 
     $this->actingAs(makeUser('admin'))->post(route('admin.coachUser', $otherAdmin));
 
-    expect($otherAdmin->fresh()->role)->toBe('admin');
+    expect($otherAdmin->fresh()->role)->toBe(UserRole::Admin);
 });
 
 test('a coach with classes cannot delete the account and take the classes away', function () {

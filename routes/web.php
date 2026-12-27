@@ -9,20 +9,16 @@ use App\Http\Controllers\MasterClassController;
 use App\Http\Controllers\PaymentController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\StripeWebhookController;
-use App\Http\Controllers\userController;
+use App\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', function () {
-    return view('welcome');
-});
+Route::view('/', 'welcome');
 
 Route::post('/stripe/webhook', StripeWebhookController::class)->name('stripe.webhook');
 
-Route::get('/waitingPage', [ProfileController::class, 'index'])->name('waiting');
+Route::view('/waitingPage', 'waitingPage')->name('waiting');
 
-Route::get('/dashboard', function () {
-    return view('dashboard');
-})->middleware(['auth', 'approved', 'verified'])->name('dashboard');
+Route::view('/dashboard', 'dashboard')->middleware(['auth', 'approved', 'verified'])->name('dashboard');
 
 Route::middleware(['auth', 'approved'])->group(function () {
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
@@ -37,14 +33,14 @@ Route::get('/lesson-files/{lesson}', LessonFileController::class)
     ->middleware(['auth', 'approved'])
     ->name('lesson.file');
 
-Route::middleware(['auth', 'approved', 'admin'])->group(function () {
+Route::middleware(['auth', 'approved', 'role:admin'])->group(function () {
     Route::get('/users', [AdminController::class, 'index'])->name('admin.users');
     Route::get('/users/all', [AdminController::class, 'allUsers'])->name('admin.allUsers');
     Route::post('/user/approve/{user}', [AdminController::class, 'approveUser'])->name('admin.approveUser');
     Route::post('/user/coach/{user}', [AdminController::class, 'coachUser'])->name('admin.coachUser');
 });
 
-Route::middleware(['auth', 'approved', 'coach'])->group(function () {
+Route::middleware(['auth', 'approved', 'role:coach'])->group(function () {
     Route::get('/create-class', [ClasseController::class, 'index'])->name('coach.show');
     Route::post('/class/store', [ClasseController::class, 'store'])->name('class.store');
     Route::post('/class/assign', [ClasseController::class, 'assignUsers'])->name('class.assign');
@@ -57,21 +53,20 @@ Route::middleware(['auth', 'approved', 'coach'])->group(function () {
     Route::get('/classe/course/Lesson/{lesson}', [LessonController::class, 'show'])->name('lesson.show');
 });
 
-Route::middleware(['auth', 'approved', 'user'])->group(function () {
+Route::middleware(['auth', 'approved', 'role:user'])->group(function () {
     Route::post('/lesson/complete', [LessonController::class, 'nextLesson'])->name('lesson.complete');
     Route::post('/course/project', [CourseController::class, 'checkAnswers'])->name('course.checkProject');
-    Route::get('/classes/calendar', [userController::class, 'index'])->name('classesCalendar.show');
-    Route::get('/calendar/create', [userController::class, 'create'])->name('calendar.create');
-    Route::post('/classe/join', [userController::class, 'joinClass'])->name('classe.join');
-    Route::get('/My-classes', [userController::class, 'showClasses'])->name('userClasses.show');
-    Route::get('/My-classes/{class}', [userController::class, 'show'])->name('myClass.show');
-    Route::get('/My-classes/class/course/{course}', [userController::class, 'courseShow'])->name('myCourse.show');
-    Route::get('/My-classes/class/course/lesson/{lesson}', [userController::class, 'lessonShow'])->name('myLesson.show');
+    Route::get('/classes/calendar', [UserController::class, 'index'])->name('classesCalendar.show');
+    Route::get('/calendar/create', [UserController::class, 'create'])->name('calendar.create');
+    Route::post('/classe/join', [UserController::class, 'joinClass'])->name('classe.join');
+    Route::get('/My-classes', [UserController::class, 'showClasses'])->name('userClasses.show');
+    Route::get('/My-classes/{class}', [UserController::class, 'show'])->name('myClass.show');
+    Route::get('/My-classes/class/course/{course}', [UserController::class, 'courseShow'])->name('myCourse.show');
+    Route::get('/My-classes/class/course/lesson/{lesson}', [UserController::class, 'lessonShow'])->name('myLesson.show');
     Route::post('/classe/pay/{class}', [PaymentController::class, 'store'])->name('classe.pay');
     Route::get('/payment/{payment}', [PaymentController::class, 'show'])->name('payment.status');
     Route::get('/payment/{payment}/cancel', [PaymentController::class, 'cancel'])->name('payment.cancel');
-    Route::get('/user/profile', [userController::class, 'userProfile'])->name('user.profile');
-
+    Route::get('/user/profile', [UserController::class, 'userProfile'])->name('user.profile');
 });
 
 require __DIR__.'/auth.php';

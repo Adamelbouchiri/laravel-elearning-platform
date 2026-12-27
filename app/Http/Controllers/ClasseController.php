@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Enums\UserRole;
 use App\Models\Classe;
 use App\Models\User;
 use App\Services\EnrollmentService;
@@ -26,14 +27,6 @@ class ClasseController extends Controller
         $classes = Auth::user()->taughtClasses;
 
         return view('coach.showClasses', compact('classes'));
-    }
-
-    /**
-     * Show the form for creating a new resource.
-     */
-    public function create()
-    {
-        //
     }
 
     /**
@@ -69,7 +62,7 @@ class ClasseController extends Controller
     {
         $request->validate([
             'class_id' => 'required|exists:classes,id',
-            'user_id' => ['required', Rule::exists('users', 'id')->where('role', 'user')->where('isApproved', true)],
+            'user_id' => ['required', Rule::exists('users', 'id')->where('role', UserRole::Student->value)->where('isApproved', true)],
         ]);
 
         $class = Classe::findOrFail($request->class_id);
@@ -87,32 +80,8 @@ class ClasseController extends Controller
     {
         Gate::authorize('manage', $class);
 
-        $users = User::where('role', 'user')->where('isApproved', true)->get();
+        $users = User::where('role', UserRole::Student)->where('isApproved', true)->get();
 
         return view('coach.showSingleClass', compact('class', 'users'));
-    }
-
-    /**
-     * Show the form for editing the specified resource.
-     */
-    public function edit(Classe $classe)
-    {
-        //
-    }
-
-    /**
-     * Update the specified resource in storage.
-     */
-    public function update(Request $request, Classe $classe)
-    {
-        //
-    }
-
-    /**
-     * Remove the specified resource from storage.
-     */
-    public function destroy(Classe $classe)
-    {
-        //
     }
 }
