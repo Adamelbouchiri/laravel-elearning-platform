@@ -4,6 +4,7 @@ use App\Models\Classe;
 use App\Models\Course;
 use App\Models\FinalProject;
 use App\Models\Lesson;
+use App\Models\Payment;
 use App\Models\User;
 
 /*
@@ -56,7 +57,7 @@ test('students can open their pages', function () {
         route('user.profile'),
         route('profile.edit'),
         route('masterClasses'),
-        route('failed'),
+        route('payment.status', Payment::create(['user_id' => $this->student->id, 'classe_id' => $this->class->id, 'amount' => 4500, 'currency' => 'usd', 'expires_at' => now()])->refresh()),
     ] as $url) {
         expect($this->get($url)->status())->toBe(200, $url);
     }

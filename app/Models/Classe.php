@@ -11,9 +11,20 @@ class Classe extends Model
         'seats',
         'coach_id',
         'isPremium',
+        'price',
+        'currency',
         'start',
         'end',
     ];
+
+    protected function casts(): array
+    {
+        return [
+            'seats' => 'integer',
+            'isPremium' => 'boolean',
+            'price' => 'integer',
+        ];
+    }
 
     public function coach() {
         return $this->belongsTo(User::class);

@@ -35,12 +35,13 @@ test('paying for a class redirects to Stripe checkout', function () {
         'seats' => 5,
         'coach_id' => $coach->id,
         'isPremium' => true,
+        'price' => 4500,
         'start' => now()->addDay(),
         'end' => now()->addMonth(),
     ]);
 
     $this->actingAs($student)
-        ->get(route('classe.pay', $class))
+        ->post(route('classe.pay', $class))
         ->assertRedirect('https://checkout.stripe.test/cs_fake');
 
     expect($stripe->requests)->toHaveCount(1)

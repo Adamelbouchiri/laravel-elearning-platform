@@ -74,7 +74,7 @@
         <input id="class_id" type="hidden" name="class_id">
         <button id="submitEvent" type="submit">submit</button>
     </form>
-    <a id="pay" href="" class="hidden"></a>
+    <form id="payForm" action="" method="post" class="hidden">@csrf</form>
     <div class="flex mt-8 px-[50px] items-center h-[75vh] justify-center gap-32 mb-20">
         <div class="w-[420px]">
             <h1 class="text-3xl font-bold text-[#94c4c6] tracking-wider mb-4">Trainding and Toprated Classes</h1>
@@ -151,9 +151,9 @@
                     payClassId = info.event.id;
 
                     if (info.event.extendedProps.premium == true) {
-                        pay.href = `{{ route('classe.pay', ':payClassId') }}`.replace(':payClassId',
+                        payForm.action = `{{ route('classe.pay', ':payClassId') }}`.replace(':payClassId',
                             payClassId);
-                        pay.click();
+                        payForm.submit();
                     }
 
                     if (info.event.extendedProps.premium == false) {

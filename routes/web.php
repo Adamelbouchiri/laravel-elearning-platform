@@ -5,13 +5,17 @@ use App\Http\Controllers\ClasseController;
 use App\Http\Controllers\CourseController;
 use App\Http\Controllers\LessonController;
 use App\Http\Controllers\MasterClassController;
+use App\Http\Controllers\PaymentController;
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\StripeWebhookController;
 use App\Http\Controllers\userController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
     return view('welcome');
 });
+
+Route::post('/stripe/webhook', StripeWebhookController::class)->name('stripe.webhook');
 
 Route::get('/waitingPage', [ProfileController::class, 'index'])->name("waiting");
 
@@ -58,9 +62,9 @@ Route::middleware(['auth', 'approved', 'user'])->group(function () {
     Route::get('/My-classes/{class}', [userController::class, 'show'])->name('myClass.show');
     Route::get('/My-classes/class/course/{course}', [userController::class, 'courseShow'])->name('myCourse.show');
     Route::get('/My-classes/class/course/lesson/{lesson}', [userController::class, 'lessonShow'])->name('myLesson.show');
-    Route::get('/classe/pay/{class}', [userController::class, 'payClass'])->name('classe.pay');
-    Route::get('/payment/success/{class}', [userController::class, 'success'])->name('success');
-    Route::get('/payment/failed', [userController::class, 'failed'])->name('failed');
+    Route::post('/classe/pay/{class}', [PaymentController::class, 'store'])->name('classe.pay');
+    Route::get('/payment/{payment}', [PaymentController::class, 'show'])->name('payment.status');
+    Route::get('/payment/{payment}/cancel', [PaymentController::class, 'cancel'])->name('payment.cancel');
     Route::get('/user/profile', [userController::class, 'userProfile'])->name('user.profile');
     
 });

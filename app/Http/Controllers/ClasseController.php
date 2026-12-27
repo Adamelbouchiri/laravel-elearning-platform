@@ -47,6 +47,7 @@ class ClasseController extends Controller
             'name' => 'required',
             'seats' => 'required|integer|min:1|max:10',
             'premium' => 'required|boolean',
+            'price' => 'exclude_unless:premium,1|required|decimal:0,2|min:0.5|max:9999.99',
             'startTime' => 'required|date|after_or_equal:today',
             'endTime' => 'required|date|after:startTime',
         ]);
@@ -54,7 +55,10 @@ class ClasseController extends Controller
         Auth::user()->taughtClasses()->create([
             'name' => $request->name,
             'seats' => $request->seats,
-            'isPremium' => $request->premium,
+            'isPremium' => $request->boolean('premium'),
+            // The form uses 45.00, the database and Stripe use 4500.
+            'price' => $request->boolean('premium') ? (int) round($request->float('price') * 100) : null,
+            'currency' => config('stripe.currency'),
             'start' => Carbon::parse($request->startTime),
             'end' => Carbon::parse($request->endTime),
         ]);

@@ -34,6 +34,16 @@ class EnrollmentException extends RuntimeException
         return new self('This is a paid class. Students join it by paying.');
     }
 
+    public static function noPrice(): self
+    {
+        return new self('This class has no price yet. Please ask the coach.');
+    }
+
+    public static function paymentUnavailable(): self
+    {
+        return new self('We could not reach the payment service. You were not charged. Please try again.');
+    }
+
     public static function isFree(): self
     {
         return new self('This class is free, no payment is needed.');

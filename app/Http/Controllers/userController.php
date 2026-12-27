@@ -6,13 +6,10 @@ use App\Models\Classe;
 use App\Models\Course;
 use App\Models\Lesson;
 use App\Models\User;
-use App\Models\userClasses;
 use App\Services\EnrollmentService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Gate;
-use Stripe\Checkout\Session;
-use Stripe\Stripe;
 
 class userController extends Controller
 {
@@ -97,51 +94,6 @@ class userController extends Controller
 
         $extension = substr($lesson->content, -3);
         return view('user.userLesson', compact('lesson', 'extension'));
-    }
-
-    public function payClass(Classe $class)
-    {
-
-        $user = User::where('id', Auth::user()->id)->first();
-        $userClass = userClasses::where('user_id', $user->id)->where('classe_id', $class->id)->first();
-
-        if ($userClass && $userClass->isPaid == true) {
-            return back()->with('error', 'You have already paid for this class');
-        }
-
-        Stripe::setApiKey(config('stripe.sk'));
-
-        $session = Session::create([
-            'line_items'  => [
-                [
-                    'price_data' => [
-                        'currency'     => 'usd',
-                        'product_data' => [
-                            "name" => $class->name,
-                            "description" => "pay the previewed amount to join the class"
-                        ],
-                        'unit_amount'  => 4500,
-                    ],
-                    'quantity'   => 1,
-                ],
-
-            ],
-            'mode'        => 'payment',
-            'success_url' => route('success', $class->id),
-            'cancel_url'  => route('dashboard'),
-        ]);
-
-        return redirect()->away($session->url);
-    }
-
-    public function success(Classe $class)
-    {
-        return view('user.paymentSuccess', compact('class'));
-    }
-
-    public function failed()
-    {
-        return view('user.paymentFailed');
     }
 
     public function userProfile()

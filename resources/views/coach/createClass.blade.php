@@ -42,7 +42,9 @@
                             <option value="0">No</option>
                         </select>
 
-                        <!-- Start Time -->
+                        <label for="price" class="block text-gray-700 font-medium mb-2">Price in {{ strtoupper(config('stripe.currency')) }} (premium classes only)</label>
+                        <input type="number" id="price" name="price" min="0.5" max="9999.99" step="0.01" placeholder="45.00" value="{{ old('price') }}"
+                            class="w-full p-3 border border-gray-300 rounded-sm" />
                     </div>
                     <div class="w-1/2">
                         <div class="mb-4">

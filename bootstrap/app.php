@@ -21,6 +21,9 @@ return Application::configure(basePath: dirname(__DIR__))
             "user" => UserMiddleware::class,
             "approved"=> ApprovedMiddleware::class,
         ]);
+
+        // Stripe cannot send our form token. Its signature is checked instead.
+        $middleware->preventRequestForgery(except: ['stripe/webhook']);
     })
     ->withExceptions(function (Exceptions $exceptions) {
         //
