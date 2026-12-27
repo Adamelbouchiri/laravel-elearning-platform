@@ -1,0 +1,26 @@
+@layer components {
+  /* An opened book: the coloured spine on the left, the page on the right. */
+  .certificate {
+    --heading: var(--color-ink);
+    @apply relative flex min-h-[34rem] flex-col justify-between bg-lit py-10 pr-6 pl-16 text-ink sm:rounded-lg sm:py-16 sm:pr-16 sm:pl-36;
+    overflow-wrap: anywhere;
+    print-color-adjust: exact;
+  }
+
+  .certificate::before {
+    content: '';
+    @apply absolute inset-y-0 left-0 w-10 sm:w-20 sm:rounded-l-lg;
+    background: linear-gradient(to bottom, transparent 8%, rgb(16 40 31 / 0.22) 8% 10%, transparent 10% 90%, rgb(16 40 31 / 0.22) 90% 92%, transparent 92%) var(--spine);
+  }
+}
+
+@page certificate { size: A4 landscape; margin: 0; }
+
+@media print {
+  .sidebar, [role='status'] { display: none; }
+  body:has(.certificate) { display: block; background: none; }
+  body:has(.certificate) :is(main, main *, div:has(> main)) { max-width: none; }
+  body:has(.certificate) :is(main, div:has(> main)) { padding: 0; }
+  .certificate { page: certificate; height: 100vh; }
+  .certificate, .certificate::before { border-radius: 0; }
+}

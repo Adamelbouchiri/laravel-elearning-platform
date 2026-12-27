@@ -2,7 +2,7 @@
     <section class="sheet">
         <div class="flex flex-wrap items-center justify-between gap-4">
             <h1>My classes</h1>
-            <x-button :href="route('coach.show')">New class</x-button>
+            <x-button :href="route('coach.show')" icon="new">New class</x-button>
         </div>
         @if ($classes->isEmpty())
             <x-empty title="You have no classes yet" class="mt-6">Create a class first. Then add courses, and lessons to each course.</x-empty>

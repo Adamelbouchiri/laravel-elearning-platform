@@ -101,7 +101,10 @@ class DemoSeeder extends Seeder
 
     private function person(string $name, string $email, UserRole $role): User
     {
-        return User::factory()->create(['name' => $name, 'email' => "{$email}@demo.test", 'role' => $role]);
+        return User::factory()->create([
+            'name' => $name, 'email' => "{$email}@demo.test", 'role' => $role,
+            'created_at' => now()->subDays(max(1, 50 - 6 * User::count())), // spread over some weeks
+        ]);
     }
 
     /** @param  array<string, string>  $lessons  name => description */

@@ -14,7 +14,7 @@
         <section class="sheet sm:px-12">
             <h1>@yield('title')</h1>
             <p class="mt-5">@yield('message')</p>
-            <x-button href="/dashboard" class="mt-8">Go to the start page</x-button>
+            <x-button href="/" class="mt-8">Go to the start page</x-button>
         </section>
     </main>
 </body>

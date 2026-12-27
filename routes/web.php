@@ -63,6 +63,7 @@ Route::middleware(['auth', 'approved', 'role:coach'])->group(function () {
 
 Route::middleware(['auth', 'approved', 'role:user'])->group(function () {
     Route::post('/lesson/complete', [LessonController::class, 'complete'])->name('lesson.complete');
+    Route::get('/My-classes/class/course/{course}/certificate', [UserController::class, 'certificate'])->name('certificate');
     Route::post('/course/project', [CourseController::class, 'answerProject'])->name('course.checkProject');
     Route::get('/classes/calendar', [UserController::class, 'calendar'])->name('classesCalendar.show');
     Route::get('/calendar/create', [UserController::class, 'calendarEvents'])->name('calendar.create');

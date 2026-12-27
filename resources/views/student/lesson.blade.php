@@ -2,10 +2,13 @@
     $isFinished = in_array($lesson->id, $finishedIds, true);
     $isLast = $course->lessons->last()->is($lesson);
 @endphp
-<x-app-layout :title="$lesson->name">
-    <x-back :href="route('myCourse.show', $course)">{{ $course->name }}</x-back>
-    <div class="grid gap-x-12 gap-y-8 grid-cols-[minmax(0,1fr)] lg:grid-cols-[minmax(0,2.4fr)_minmax(0,1fr)]">
-        <article class="sheet lg:px-12">
+<x-app-layout :title="$lesson->name" focus>
+    <div class="flex items-start justify-between gap-4">
+        <x-back :href="route('myCourse.show', $course)">{{ $course->name }}</x-back>
+        <button type="button" data-focus-switch aria-pressed="true" class="focus-switch"><x-icon name="lamp" />Reading light</button>
+    </div>
+    <div class="grid gap-x-12 gap-y-8 grid-cols-[minmax(0,1fr)] @4xl:grid-cols-[minmax(0,2.4fr)_minmax(0,1fr)]">
+        <article class="sheet @4xl:px-12">
             <h1>{{ $lesson->name }}</h1>
             <p class="mt-4 max-w-prose">{{ $lesson->description }}</p>
             <x-lesson-file :lesson="$lesson" class="mt-8" />
@@ -28,7 +31,7 @@
                 @endif
             </div>
         </article>
-        <aside class="px-5 pb-10 sm:px-0 lg:pt-12">
+        <aside class="dims px-5 pb-10 sm:px-0 @4xl:pt-12">
             <h2>{{ $course->name }}</h2>
             <x-steps :course="$course" :finished-ids="$finishedIds" :current-id="$lesson->id" class="mt-4" />
         </aside>

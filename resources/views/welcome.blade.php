@@ -1,11 +1,11 @@
-<x-app-layout title="Classes with a coach, lesson by lesson">
-    <div class="grid items-end gap-x-10 gap-y-8 px-5 pt-6 sm:px-0 sm:pt-10 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)]">
-        <div class="lg:pb-14">
+<x-app-layout title="Classes with a coach, lesson by lesson" public>
+    <div class="grid items-end gap-x-10 gap-y-8 px-5 pt-6 sm:px-0 sm:pt-10 @4xl:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)]">
+        <div class="@4xl:pb-14">
             <h1 class="sm:text-6xl"><span class="block">Join a class.</span> <span class="block">Do the next lesson.</span></h1>
             <p class="mt-6 max-w-xl text-lg">Small classes with a coach. Every course opens one lesson at a time, so you always know what to do next.</p>
             <div class="mt-8 flex flex-wrap gap-3">
                 @auth
-                    <x-button :href="route('dashboard')" variant="brass">Go to my page</x-button>
+                    <x-button :href="route('dashboard')" variant="brass" icon="today">Go to my page</x-button>
                 @else
                     <x-button :href="route('register')" variant="brass">Register</x-button>
                     <x-button :href="route('login')" variant="quiet">Log in</x-button>
@@ -16,7 +16,7 @@
     </div>
 
     {{-- A lesson you can try. x-text shows the words as text, never as HTML. --}}
-    <section class="sheet lamp grid gap-x-16 gap-y-8 grid-cols-[minmax(0,1fr)] lg:grid-cols-[repeat(2,minmax(0,1fr))]" x-data="{ words: 'My first page' }">
+    <section class="sheet lamp grid gap-x-16 gap-y-8 grid-cols-[minmax(0,1fr)] @4xl:grid-cols-[repeat(2,minmax(0,1fr))]" x-data="{ words: 'My first page' }">
         <div>
             <h2 class="text-3xl">Try a small lesson now</h2>
             <p class="mt-4 max-w-prose">A web page starts with a heading. In HTML, you write it between two tags. Change the words and watch the page.</p>
@@ -30,7 +30,7 @@
         </div>
     </section>
 
-    <div class="grid gap-x-16 gap-y-12 px-5 py-12 sm:px-10 lg:grid-cols-2 lg:px-16 lg:py-16">
+    <div class="grid gap-x-16 gap-y-12 px-5 py-12 sm:px-10 @4xl:grid-cols-2 @4xl:px-16 @4xl:py-16">
         <section>
             <h2>How it works</h2>
             <ol class="mt-5 list-decimal space-y-4 pl-6 marker:font-semibold marker:text-brass">

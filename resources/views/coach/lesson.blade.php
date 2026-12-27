@@ -1,6 +1,6 @@
 <x-app-layout :title="$lesson->name">
     <x-back :href="route('course.show', $lesson->course_id)">{{ $lesson->course->name }}</x-back>
-    <section class="sheet grid gap-x-16 gap-y-12 grid-cols-[minmax(0,1fr)] lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]">
+    <section class="sheet grid gap-x-16 gap-y-12 grid-cols-[minmax(0,1fr)] @4xl:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]">
         <div>
             <h1>{{ $lesson->name }}</h1>
             <p class="mt-4 max-w-prose">{{ $lesson->description }}</p>

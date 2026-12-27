@@ -9,6 +9,6 @@
                 @endforeach
             </tr>
         </thead>
-        <tbody class="[&_td]:border-t [&_td]:border-(--line) [&_td]:py-3.5 [&_td]:pr-4 sm:[&_td]:pr-6 [&_td:last-child]:pr-0">{{ $slot }}</tbody>
+        <tbody class="[&_tr]:hover:bg-[color-mix(in_oklab,var(--heading)_6%,transparent)] [&_td]:border-t [&_td]:border-(--line) [&_td]:py-3.5 [&_td]:pr-4 sm:[&_td]:pr-6 [&_td:last-child]:pr-0">{{ $slot }}</tbody>
     </table>
 </div>

@@ -1,22 +1,22 @@
 <x-app-layout :title="$class->name">
     <x-back :href="route('classes.show')">My classes</x-back>
     <section class="sheet">
-        <h1>{{ $class->name }}</h1>
+        <x-cover :number="$class->id" :title="$class->name">
         <p class="mt-4">{{ $class->start->format('j F Y, H:i') }} to {{ $class->end->format('j F Y, H:i') }}</p>
         <p class="muted">{{ $class->priceLabel() }}, {{ $students->total() }} {{ Str::plural('student', $students->total()) }}, {{ $class->seats }} {{ Str::plural('seat', $class->seats) }} left</p>
+        </x-cover>
 
-        <div class="mt-12 grid gap-x-16 gap-y-12 grid-cols-[minmax(0,1fr)] lg:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)]">
+        <div class="grid gap-x-16 gap-y-12 grid-cols-[minmax(0,1fr)] @4xl:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)]">
             <section>
                 <h2 class="mb-4">Courses</h2>
                 @if ($class->courses->isEmpty())
                     <x-empty title="No courses yet">A course is a group of lessons that students follow in order. Add the first one below.</x-empty>
                 @else
-                    <ul class="rows">
+                    <ul class="mb-6">
                         @foreach ($class->courses as $course)
-                            <li>
-                                <h3><a href="{{ route('course.show', $course) }}" class="link">{{ $course->name }}</a></h3>
-                                <p class="muted">{{ $course->lessons->count() }} {{ Str::plural('lesson', $course->lessons->count()) }}</p>
-                            </li>
+                            <x-book kind="course" :number="$course->id" :title="$course->name" :href="route('course.show', $course)">
+                                <p>{{ $course->lessons->count() }} {{ Str::plural('lesson', $course->lessons->count()) }}</p>
+                            </x-book>
                         @endforeach
                     </ul>
                 @endif

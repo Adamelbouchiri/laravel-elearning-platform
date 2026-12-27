@@ -9,6 +9,23 @@ document.addEventListener('click', (event) => {
     }
 });
 
+// The reading light of a lesson. The choice is kept for the next lesson.
+document.querySelectorAll('[data-focus-switch]').forEach((button) => {
+    const room = document.documentElement.dataset;
+    button.setAttribute('aria-pressed', room.focus === 'on');
+
+    button.addEventListener('click', () => {
+        room.focus = room.focus === 'on' ? 'off' : 'on';
+        button.setAttribute('aria-pressed', room.focus === 'on');
+
+        try {
+            localStorage.setItem('focus-light', room.focus);
+        } catch {
+            // Without storage it works for this page only.
+        }
+    });
+});
+
 // "Good morning" needs the clock of the visitor, not the one of the server.
 document.querySelectorAll('[data-greeting]').forEach((element) => {
     element.textContent = {

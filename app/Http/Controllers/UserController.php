@@ -78,7 +78,7 @@ class UserController extends Controller
             'course' => $course,
             'finishedIds' => $request->user()->finishedLessonIds($course),
             'projectIsOpen' => $request->user()->can('answerProject', $course),
-            'isCompleted' => $request->user()->courses()->whereKey($course->id)->wherePivot('completed', true)->exists(),
+            'isCompleted' => $request->user()->hasCompleted($course),
         ]);
     }
 
@@ -90,6 +90,17 @@ class UserController extends Controller
             'lesson' => $lesson,
             'course' => $lesson->course,
             'finishedIds' => $request->user()->finishedLessonIds($lesson->course),
+        ]);
+    }
+
+    /** A page to print. The date and the names always come from the database. */
+    public function certificate(Request $request, Course $course): View
+    {
+        Gate::authorize('certificate', $course);
+
+        return view('student.certificate', [
+            'course' => $course->load('classe.coach'),
+            'completedAt' => $request->user()->courses()->findOrFail($course->id)->pivot->completed_at,
         ]);
     }
 

@@ -4,8 +4,8 @@
 <x-app-layout :title="$course->name">
     <x-back :href="route('classe.show', $course->classe_id)">{{ $course->classe->name }}</x-back>
     <section class="sheet">
-        <h1>{{ $course->name }}</h1>
-        <details class="mt-2 max-w-md" @if ($errors->rename->isNotEmpty()) open @endif>
+        <x-cover kind="course" :number="$course->id" :title="$course->name" />
+        <details class="max-w-md" @if ($errors->rename->isNotEmpty()) open @endif>
             <summary>Rename this course</summary>
             <form method="POST" action="{{ route('course.update', $course) }}" class="mt-3">
                 @csrf
@@ -15,7 +15,7 @@
             </form>
         </details>
 
-        <div class="mt-10 grid gap-x-16 gap-y-12 grid-cols-[minmax(0,1fr)] lg:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
+        <div class="mt-10 grid gap-x-16 gap-y-12 grid-cols-[minmax(0,1fr)] @4xl:grid-cols-[minmax(0,1.4fr)_minmax(0,1fr)]">
             <section>
                 <h2 class="mb-4">Lessons</h2>
                 @if ($course->lessons->isEmpty())

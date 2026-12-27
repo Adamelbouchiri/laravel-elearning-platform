@@ -5,6 +5,12 @@
 
 /* The hour of the visitor, set in the head of the page. Evening is the default. */
 :root {
+  --spine-0: #f29c84;
+  --spine-1: #95c8df;
+  --spine-2: #abd188;
+  --spine-3: #c9b8e8;
+  --spine-4: #ecd6a4;
+  --spine-5: #efafbb;
   --sky: #e2906c;
   --sun: #ffd9a0;
   --sun-y: 62px;
@@ -37,7 +43,18 @@
   --sun-y: 6px;
 }
 
+/* The reading light of a lesson: the room goes dark, only the lesson stays lit. */
+[data-focus='on'] {
+  --color-room: #0a221d;
+  --color-shelf: #143a32;
+  --color-seam: #2b5349;
+}
+
 @layer components {
+  [data-focus='on'] .sheet { box-shadow: 0 0 9rem 1rem rgb(255 224 140 / 0.16); }
+  [data-focus='on'] .dims { opacity: 0.72; }
+  [data-focus='on'] .dims:is(:hover, :focus-within) { opacity: 1; }
+
   /* The desk scene. It stands on the edge of the sheet below it. */
   .desk { @apply relative; }
   .desk svg { @apply block w-full; }
@@ -65,16 +82,27 @@
 
   .book + .book { @apply mt-1; }
 
+  .cover {
+    --heading: var(--color-ink);
+    --muted: var(--color-ink);
+    --track: rgb(16 40 31 / 0.2);
+    --mark: var(--color-ink);
+    @apply relative -mx-5 -mt-8 mb-8 rounded-t-md px-10 py-8 text-ink sm:-mx-10 sm:-mt-12 sm:mb-10 sm:px-16 sm:py-10 @4xl:-mx-16 @4xl:px-20;
+    background-color: var(--spine);
+  }
+
   /* The two bands printed on a spine. */
   .book::before,
-  .book::after {
+  .book::after,
+  .cover::before,
+  .cover::after {
     content: '';
     @apply absolute inset-y-0 w-1.5;
     background-color: rgb(16 40 31 / 0.22);
   }
 
-  .book::before { @apply left-4; }
-  .book::after { @apply right-3; }
+  .book::before, .cover::before { @apply left-4; }
+  .book::after, .cover::after { @apply right-3; }
 
   .book:nth-child(4n + 1) { --out: 0rem; --in: 1.5rem; }
   .book:nth-child(4n + 2) { --out: 1.25rem; --in: 0rem; }
@@ -101,6 +129,22 @@
   @view-transition { navigation: auto; }
   ::view-transition-group(root) { animation-duration: 180ms; }
 
+  /* A book opens into the cover of its page. The text keeps its shape. */
+  .book, .cover { view-transition-class: book; }
+  ::view-transition-group(.book) { animation-duration: 360ms; animation-timing-function: cubic-bezier(0.2, 0.7, 0.2, 1); }
+  ::view-transition-old(.book), ::view-transition-new(.book) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: left top;
+    overflow: clip;
+  }
+
+  .dims { transition: opacity 250ms; }
+  [data-focus] body { transition: background-color 350ms; }
+
+  .bar { transform-origin: bottom; animation: rise 700ms cubic-bezier(0.2, 0.7, 0.2, 1) backwards; animation-delay: calc(var(--i) * 45ms); }
+
   .desk .cone, .desk .bulb { transition: opacity 200ms, fill 200ms; }
   .sheet { transition: filter 250ms; }
 
@@ -111,8 +155,6 @@
 
   .book { transition: translate 180ms ease-out; }
   .book:has(a:hover), .book:has(a:focus-visible) { translate: 0.75rem 0; }
-
-  .button:active { translate: 0 2px; }
 
   .fill { transform-origin: left; animation: fill 900ms cubic-bezier(0.2, 0.7, 0.2, 1) 150ms backwards; }
 
@@ -129,6 +171,7 @@
   40% { opacity: 0.7; }
   100% { opacity: 0; transform: translateY(-14px); }
 }
+@keyframes rise { from { transform: scaleY(0); } }
 @keyframes fill { from { transform: scaleX(0); } }
 @keyframes glow { from { box-shadow: 0 0 0 0 rgb(239 193 82 / 0.7); } to { box-shadow: 0 0 0 14px rgb(239 193 82 / 0); } }
 @keyframes pop { from { scale: 0.4; } 60% { scale: 1.25; } }

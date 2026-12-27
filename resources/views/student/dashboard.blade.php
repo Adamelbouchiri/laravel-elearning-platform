@@ -1,12 +1,25 @@
 <x-app-layout title="Today">
+    <div class="flex items-end justify-between gap-5 px-5 sm:px-10 @4xl:px-16">
+        <div class="min-w-0 pb-6 sm:pb-10">
+            <p class="font-serif text-2xl leading-tight text-white [overflow-wrap:anywhere] sm:text-3xl"><span data-greeting>{{ $finishedIds ? 'Welcome back' : 'Welcome' }}</span>, {{ auth()->user()->name }}</p>
+            <p class="mt-2 max-w-sm text-balance">
+                @if ($completedIds)
+                    <a href="{{ route('user.profile') }}" class="link">{{ count($completedIds) }} completed {{ Str::plural('course', count($completedIds)) }}</a> on your desk.
+                @else
+                    Every course you complete puts a book on your desk.
+                @endif
+            </p>
+        </div>
+        <x-desk :books="$completedIds" class="w-36 shrink-0 sm:w-64" />
+    </div>
     @if ($next)
         @php
             ['class' => $class, 'course' => $course, 'lesson' => $lesson] = $next;
             $position = $lesson ? $course->lessons->search($lesson) + 1 : null;
         @endphp
-        <section class="sheet lamp grid gap-x-16 gap-y-8 grid-cols-[minmax(0,1fr)] lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)]">
+        <section class="sheet lamp grid gap-x-16 gap-y-8 grid-cols-[minmax(0,1fr)] @4xl:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)]">
             <div>
-                <p class="muted"><span data-greeting>{{ $finishedIds ? 'Welcome back' : 'Welcome' }}</span>, {{ auth()->user()->name }}. {{ $finishedIds ? 'Continue with' : 'Start with' }}</p>
+                <p class="muted">{{ $finishedIds ? 'Continue with' : 'Start with' }}</p>
                 <h1 class="mt-3 sm:text-6xl">{{ $lesson->name ?? 'Final project' }}</h1>
                 @if ($lesson)
                     <p class="mt-5 max-w-prose">{{ $lesson->description }}</p>
@@ -17,24 +30,22 @@
                     <x-button :href="route('myCourse.show', $course).'#project'" class="mt-8 w-full text-lg sm:w-auto sm:px-8 sm:py-3.5">Open the final project</x-button>
                 @endif
             </div>
-            <x-steps :course="$course" :finished-ids="$finishedIds" class="border-t border-crease pt-4 lg:border-0 lg:pt-0" />
+            <x-steps :course="$course" :finished-ids="$finishedIds" class="border-t border-crease pt-4 @4xl:border-0 @4xl:pt-0" />
         </section>
     @else
-        <x-desk class="mx-auto max-w-72 px-5 sm:mr-16 sm:ml-auto sm:max-w-80 sm:px-0" />
         <section class="sheet lamp">
-            <p class="muted"><span data-greeting>Welcome</span>, {{ auth()->user()->name }}.</p>
             @if ($classes->isEmpty())
-                <h1 class="mt-3">Choose your first class</h1>
+                <h1>Choose your first class</h1>
                 <p class="mt-5 max-w-prose">Your lessons appear here as soon as you join a class. Some classes are free, others are paid.</p>
             @else
-                <h1 class="mt-3">You are up to date</h1>
+                <h1>You are up to date</h1>
                 <p class="mt-5 max-w-prose">There is no unfinished lesson in your classes. New lessons appear here when your coach adds them.</p>
             @endif
             <x-button :href="route('classesCalendar.show')" class="mt-8">Find a class</x-button>
         </section>
     @endif
 
-    <div class="grid gap-x-16 gap-y-10 px-5 py-10 sm:px-10 lg:grid-cols-[1.35fr_1fr] lg:px-16 lg:py-14">
+    <div class="grid gap-x-16 gap-y-10 px-5 py-10 sm:px-10 @4xl:grid-cols-[1.35fr_1fr] @4xl:px-16 @4xl:py-14">
         @if ($classes->isNotEmpty())
             <section>
                 <h2 class="mb-4">My classes</h2>

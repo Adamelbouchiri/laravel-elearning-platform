@@ -1,7 +1,7 @@
 <x-app-layout title="Settings">
     <section class="sheet">
         <h1>Settings</h1>
-        <div class="mt-10 grid gap-x-16 gap-y-12 lg:grid-cols-2">
+        <div class="mt-10 grid gap-x-16 gap-y-12 @4xl:grid-cols-2">
             <section>
                 <h2>Your details</h2>
                 <form method="POST" action="{{ route('profile.update') }}" class="mt-5 grid gap-5">
@@ -35,7 +35,7 @@
                 </form>
             </section>
 
-            <section class="border-t border-crease pt-8 lg:col-span-2" x-data @if ($errors->userDeletion->isNotEmpty()) x-init="$refs.dialog.showModal()" @endif>
+            <section class="border-t border-crease pt-8 @4xl:col-span-2" x-data @if ($errors->userDeletion->isNotEmpty()) x-init="$refs.dialog.showModal()" @endif>
                 <h2>Delete your account</h2>
                 <p class="mt-2 max-w-prose">This removes your account and your progress for good.</p>
                 <x-button type="button" variant="danger" class="mt-5" x-on:click="$refs.dialog.showModal()">Delete account</x-button>

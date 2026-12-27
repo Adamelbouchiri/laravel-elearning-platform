@@ -1,4 +1,12 @@
-{{-- A desk with a lamp that can be switched. Put it right above a sheet: it stands on its edge. --}}
+{{--
+  A desk with a lamp that can be switched. Put it right above a sheet: it stands
+  on its edge. "books" are the ids of completed courses, the newest on top.
+--}}
+@props(['books' => [0, 1, 3]])
+@php
+    $books = collect($books)->take(-9)->values();
+    $height = $books->isEmpty() ? 0 : min(28, intdiv(144, $books->count()));
+@endphp
 <div {{ $attributes->class('desk') }}>
     <svg viewBox="0 0 480 360" aria-hidden="true" stroke-linecap="round" stroke-linejoin="round">
         <defs>
@@ -18,11 +26,14 @@
 
         <path class="cone" d="M283 142 366 181 340 360H70z"/>
 
-        <g>
-            <rect x="52" y="328" width="176" height="32" rx="4" fill="#f29c84"/><path d="M70 328v32M210 328v32" stroke="#10281f" stroke-opacity=".25" stroke-width="5" stroke-linecap="butt"/>
-            <rect x="70" y="300" width="146" height="28" rx="4" fill="#95c8df"/><path d="M86 300v28M200 300v28" stroke="#10281f" stroke-opacity=".25" stroke-width="5" stroke-linecap="butt"/>
-            <rect x="60" y="276" width="136" height="24" rx="4" fill="#c9b8e8"/><path d="M76 276v24M182 276v24" stroke="#10281f" stroke-opacity=".25" stroke-width="5" stroke-linecap="butt"/>
-        </g>
+        @foreach ($books as $i => $number)
+            @php
+                [$x, $width] = [[52, 176], [70, 146], [60, 136], [76, 150]][$i % 4];
+                $y = 360 - $height * ($i + 1);
+            @endphp
+            <rect x="{{ $x }}" y="{{ $y }}" width="{{ $width }}" height="{{ $height }}" rx="4" fill="var(--spine-{{ $number % 6 }})"/>
+            <path d="M{{ $x + 17 }} {{ $y }}v{{ $height }}M{{ $x + $width - 16 }} {{ $y }}v{{ $height }}" stroke="#10281f" stroke-opacity=".25" stroke-width="5" stroke-linecap="butt"/>
+        @endforeach
 
         <g fill="none" stroke="var(--color-lit)" stroke-width="4">
             <path class="steam" d="M262 300c-8-9 8-15 0-26"/>

@@ -3,6 +3,7 @@
 namespace App\View\Components;
 
 use App\Enums\UserRole;
+use App\Models\User;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\View as ViewFactory;
 use Illuminate\View\Component;
@@ -11,36 +12,53 @@ use Illuminate\View\View;
 /** The one layout of every page, for guests and for every role. */
 class AppLayout extends Component
 {
-    public function __construct(public string $title, public bool $narrow = false) {}
+    private ?int $waiting = null;
 
-    /** @return array<string, array{0: string, 1: string}> label => [route, routes that mark it as active] */
+    /**
+     * @param  bool  $public  a page for everyone: no sidebar, also when signed in
+     * @param  bool  $focus  dims the room around the page, with a lamp to switch it
+     */
+    public function __construct(
+        public string $title,
+        public bool $narrow = false,
+        public bool $public = false,
+        public bool $focus = false,
+    ) {}
+
+    public function sidebar(): bool
+    {
+        return ! $this->public && (bool) Auth::user()?->isApproved;
+    }
+
+    /** How many people an admin still has to approve. */
+    public function waiting(): int
+    {
+        return $this->waiting ??= User::where('isApproved', false)->count();
+    }
+
+    /** @return array<string, array{0: string, 1: string, 2: string}> label => [route, routes that mark it as active, icon] */
     public function links(): array
     {
-        $user = Auth::user();
-
-        if (! $user?->isApproved) {
-            return [];
-        }
-
-        return [...match ($user->role) {
+        return [...match (Auth::user()->role) {
             UserRole::Admin => [
-                'Approvals' => ['admin.users', 'admin.users|dashboard'],
-                'All users' => ['admin.allUsers', 'admin.allUsers'],
-                'Master classes' => ['masterClasses', 'masterClasses'],
+                'Overview' => ['dashboard', 'dashboard', 'overview'],
+                'Approvals' => ['admin.users', 'admin.users', 'approvals'],
+                'All users' => ['admin.allUsers', 'admin.allUsers', 'users'],
+                'Master classes' => ['masterClasses', 'masterClasses', 'master'],
             ],
             UserRole::Coach => [
-                'My classes' => ['classes.show', 'classes.show|dashboard|classe.show|course.*|lesson.show'],
-                'New class' => ['coach.show', 'coach.show'],
-                'Master classes' => ['masterClasses', 'masterClasses'],
+                'My classes' => ['classes.show', 'classes.show|dashboard|classe.show|course.*|lesson.show', 'classes'],
+                'New class' => ['coach.show', 'coach.show', 'new'],
+                'Master classes' => ['masterClasses', 'masterClasses', 'master'],
             ],
             UserRole::Student => [
-                'Today' => ['dashboard', 'dashboard'],
-                'My classes' => ['userClasses.show', 'userClasses.show|myClass.show|myCourse.show|myLesson.show'],
-                'Find a class' => ['classesCalendar.show', 'classesCalendar.show|payment.status'],
-                'Master classes' => ['masterClasses', 'masterClasses'],
-                'Profile' => ['user.profile', 'user.profile'],
+                'Today' => ['dashboard', 'dashboard', 'today'],
+                'My classes' => ['userClasses.show', 'userClasses.show|myClass.show|myCourse.show|myLesson.show', 'classes'],
+                'Find a class' => ['classesCalendar.show', 'classesCalendar.show|payment.status', 'calendar'],
+                'Master classes' => ['masterClasses', 'masterClasses', 'master'],
+                'Profile' => ['user.profile', 'user.profile|certificate', 'profile'],
             ],
-        }, 'Settings' => ['profile.edit', 'profile.edit']];
+        }, 'Settings' => ['profile.edit', 'profile.edit', 'settings']];
     }
 
     /**

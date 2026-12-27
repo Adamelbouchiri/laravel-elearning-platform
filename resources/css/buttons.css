@@ -1,0 +1,76 @@
+/* Everything people press: buttons, the menu and the round arrows. */
+@layer components {
+  .button {
+    --edge: transparent;
+    @apply inline-flex min-h-11 items-center justify-center gap-2.5 rounded-xl border border-transparent px-6 py-2.5 text-center font-semibold;
+    box-shadow: 0 4px 0 var(--edge);
+  }
+
+  .button-primary { @apply bg-room text-white; --edge: color-mix(in oklab, var(--color-room), black 45%); }
+  .button-brass { @apply bg-brass text-ink; --edge: #a87a17; }
+  .button-danger { @apply bg-danger text-white; --edge: #5c1110; }
+  .button-quiet { border-color: var(--muted); color: var(--heading); --edge: var(--line); }
+
+  .button-primary:hover { @apply bg-shelf; }
+  .button-brass:hover { background-color: #f8d784; }
+  .button-danger:hover { background-color: #b32c29; }
+  .button-quiet:hover { border-color: var(--heading); background-color: color-mix(in oklab, var(--heading) 9%, transparent); }
+
+  .button:active,
+  .button:disabled { translate: 0 4px; box-shadow: none; }
+
+  /* While the form is on its way. */
+  .button[data-label]::before {
+    content: '';
+    @apply size-4 rounded-full border-2 border-current;
+    border-right-color: transparent;
+  }
+
+  .focus-switch {
+    @apply mr-5 mb-4 inline-flex min-h-11 shrink-0 items-center gap-2 rounded-xl border border-mist px-4 text-mist hover:border-white hover:text-white sm:mr-0;
+  }
+
+  .focus-switch[aria-pressed='true'] { @apply border-brass text-brass; }
+
+  .sidebar {
+    background-color: color-mix(in oklab, var(--color-room), black 24%);
+    @apply lg:sticky lg:top-0 lg:flex lg:h-dvh lg:flex-col lg:overflow-y-auto;
+  }
+
+  .side-link {
+    @apply relative flex min-h-12 w-full items-center gap-3.5 px-5 py-2 text-left lg:px-6;
+  }
+
+  .side-link:hover { @apply bg-shelf text-white; }
+  .side-link:focus-visible { outline-offset: -3px; }
+  .side-link[aria-current] { @apply bg-room pr-12 font-semibold text-white; }
+  .side-link[aria-current] svg { @apply text-brass; }
+
+  /* A bookmark that sticks out of the page you are on. */
+  .ribbon {
+    @apply absolute top-1/2 right-0 h-5 w-8 -translate-y-1/2 bg-brass;
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 7px 50%);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .button { transition: translate 90ms ease-out, box-shadow 90ms ease-out, background-color 160ms, border-color 160ms; }
+  .button svg { transition: rotate 220ms ease-out; }
+  .button:hover svg { rotate: -8deg; }
+  .button[data-label]::before { animation: spin 800ms linear infinite; }
+
+  .side-link svg { transition: translate 160ms ease-out; }
+  .side-link:hover svg { translate: 0 -2px; }
+
+  .focus-switch {
+    @apply mr-5 mb-4 inline-flex min-h-11 shrink-0 items-center gap-2 rounded-xl border border-mist px-4 text-mist hover:border-white hover:text-white sm:mr-0;
+  }
+
+  .focus-switch[aria-pressed='true'] { @apply border-brass text-brass; }
+
+  .sidebar { view-transition-name: sidebar; }
+  .ribbon { view-transition-name: ribbon; }
+  ::view-transition-group(ribbon) { animation-duration: 260ms; }
+}
+
+@keyframes spin { to { rotate: 360deg; } }
