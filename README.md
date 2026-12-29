@@ -175,5 +175,4 @@ This started as my final project. Later I went back, looked for what was wrong, 
 - **Classes cannot be edited, and classes, courses and lessons cannot be deleted.**
 - **The final project is one question with one exact answer.** A coach can read the answers but not grade them.
 - **Emails are sent during the request.** A queue would make approving faster.
-- **The calendar library comes from a CDN,** so the calendars need that connection.
 - **Tested with SQLite only.** Run the migrations and tests on MySQL or PostgreSQL before using one of them.

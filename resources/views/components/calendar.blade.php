@@ -11,7 +11,7 @@
     </div>
     <div id="calendar" class="mt-2"></div>
 </div>
-<script src="https://cdn.jsdelivr.net/npm/fullcalendar@6.1.11/index.global.min.js" defer></script>
+@vite('resources/js/calendar.js')
 <script>
     window.addEventListener('load', () => {
         const setState = (state) => window.dispatchEvent(new CustomEvent('calendar-state', { detail: state }));
@@ -34,6 +34,7 @@
         const phone = window.matchMedia('(max-width: 47.99rem)').matches;
 
         window.calendar = new FullCalendar.Calendar(document.getElementById('calendar'), {
+            plugins: FullCalendar.plugins,
             initialView: phone ? 'listMonth' : 'dayGridMonth',
             headerToolbar: { left: 'title', right: phone ? 'today prev,next' : 'dayGridMonth,listMonth today prev,next' },
             buttonText: { today: 'Today', dayGridMonth: 'Month', listMonth: 'List' },
