@@ -37,6 +37,10 @@ class EnrollmentService
     /** Call inside a transaction, with the class locked. */
     public function takeSeat(User $student, Classe $class): void
     {
+        if ($class->hasEnded()) {
+            throw EnrollmentException::ended();
+        }
+
         if ($student->classes()->whereKey($class->id)->exists()) {
             throw EnrollmentException::alreadyEnrolled();
         }

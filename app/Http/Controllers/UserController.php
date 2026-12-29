@@ -23,13 +23,19 @@ class UserController extends Controller
         return view('student.calendar');
     }
 
-    /** The classes in the format the calendar expects. */
+    /** The classes in the format the calendar expects. Ended ones only for students who are in them. */
     public function calendarEvents(CalendarRangeRequest $request): JsonResponse
     {
         $joinedIds = $request->user()->openClasses()->pluck('classes.id')->all();
 
+        $classes = Classe::with('coach')
+            ->tap($request->visible(...))
+            ->where(fn ($query) => $query->where('end', '>', now())->orWhereIn('id', $joinedIds))
+            ->orderBy('start')
+            ->get();
+
         return response()->json([
-            'classes' => Classe::with('coach')->tap($request->visible(...))->orderBy('start')->get()->map(fn (Classe $class) => [
+            'classes' => $classes->map(fn (Classe $class) => [
                 // Without a time zone, so everyone sees the hour the coach typed in.
                 'start' => $class->start->format('Y-m-d\TH:i:s'),
                 'end' => $class->end->format('Y-m-d\TH:i:s'),

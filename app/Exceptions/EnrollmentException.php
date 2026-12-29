@@ -24,6 +24,11 @@ class EnrollmentException extends RuntimeException
         return new self('No seats available for this class.');
     }
 
+    public static function ended(): self
+    {
+        return new self('This class has ended. Nobody can join it anymore.');
+    }
+
     public static function alreadyEnrolled(): self
     {
         return new self('This student is already in this class.');

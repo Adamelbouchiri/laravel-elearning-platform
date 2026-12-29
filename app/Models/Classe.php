@@ -42,6 +42,11 @@ class Classe extends Model
         return $this->isPremium ? Number::currency($this->price / 100, $this->currency) : 'Free';
     }
 
+    public function hasEnded(): bool
+    {
+        return $this->end->isPast();
+    }
+
     public function coach(): BelongsTo
     {
         return $this->belongsTo(User::class);

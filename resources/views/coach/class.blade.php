@@ -31,7 +31,7 @@
             <section>
                 <h2 class="mb-4">Students</h2>
                 @if ($students->isEmpty())
-                    <x-empty title="No students yet">{{ $class->isPremium ? 'Students join a paid class by paying for it.' : 'Students can join from the calendar, or you can add them below.' }}</x-empty>
+                    <x-empty title="No students yet">{{ $class->hasEnded() ? 'This class has ended, so nobody can join it anymore.' : ($class->isPremium ? 'Students join a paid class by paying for it.' : 'Students can join from the calendar, or you can add them below.') }}</x-empty>
                 @else
                     <x-table label="Students in this class" :columns="['Name', 'Lessons finished']">
                         @foreach ($students as $student)
@@ -44,8 +44,8 @@
                     {{ $students->links() }}
                 @endif
 
-                {{-- Students of a paid class have to pay, so nobody is added by hand. --}}
-                @unless ($class->isPremium)
+                {{-- Students of a paid class have to pay, so nobody is added by hand. Nobody joins an ended class. --}}
+                @unless ($class->isPremium || $class->hasEnded())
                     <div id="add" class="mt-8 scroll-mt-8 border-t border-crease pt-6">
                         <form method="GET" action="{{ route('classe.show', $class) }}#add" role="search">
                             <x-field label="Add a student" name="student" type="search" :value="$search" required hint="Search by name or email" />
